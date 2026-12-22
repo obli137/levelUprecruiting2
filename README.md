@@ -8,6 +8,8 @@ Static site for levelUp, tech recruiting for the AI era. Plain HTML and CSS, no 
 index.html        English home (main version)
 es/index.html     Spanish home
 img/              3D illustrations (WebP), favicon and touch icon
+design/           design system: tokens, brand rules, component guidelines
+CLAUDE.md         context for working on the site with Claude Code
 ```
 
 The EN · ES selector in the header links the two versions. All paths are relative, so the site works at a domain root or in a subfolder.
