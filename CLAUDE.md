@@ -1,14 +1,17 @@
 # levelUp — hrlevel-up.com
 
-Static home for levelUp, a tech recruiting agency: "Tech recruiting for the AI era". Owner: Mariano Obligado (always "Mariano" in copy, never "Obli").
+Web app for levelUp, a tech recruiting agency: "Tech recruiting for the AI era". Owner: Mariano Obligado (always "Mariano" in copy, never "Obli").
 
 ## Stack
 
-- Plain HTML + CSS, no build step, no dependencies. Inline styles plus a short `<style>` block per page.
-- `index.html` = English (main). `es/index.html` = Spanish. The header selector "EN · ES" links them (`es/` and `../`).
-- All paths are relative, so the site works at a domain root or in a subfolder.
-- Preview: `python3 -m http.server 8000`.
-- Deploy target: GitHub Pages, custom domain hrlevel-up.com.
+- Next.js (App Router), TypeScript, Tailwind CSS v4. Read `AGENTS.md`: this Next.js version differs from older ones.
+- `src/app/(en)` = English (main, `/`). `src/app/(es)/es` = Spanish (`/es`). The header selector "EN · ES" links them. Each has its own root layout.
+- All copy lives in `src/content/en.ts` and `src/content/es.ts`, never in components. Both share the type in `types.ts`.
+- Colors and radii come from the Tailwind theme in `src/app/globals.css`, which mirrors `design/tokens.json`. Change both together.
+- Images are served as they are (`images.unoptimized`), so their background stays exactly `bg`.
+- Supabase clients: `src/lib/supabase/server.ts` and `client.ts`. No page uses them yet. Row Level Security on every table.
+- Preview: `npm run dev`. Before pushing: `npm run lint && npm run typecheck && npm run build`.
+- Deploy target: Vercel, custom domain hrlevel-up.com.
 
 ## Source of truth for the look
 
@@ -29,16 +32,16 @@ Read `design/design-system.md` and `design/tokens.json` before changing anything
 - Real numbers only: 15 years recruiting tech talent, 50,000 engineers in the network. Never invent metrics.
 - Unknown facts stay in brackets until Mariano confirms them.
 - No exclamation marks, no "best/world-class", no emoji. Buttons in sentence case; card links end with " →"; eyebrows uppercase with 1.5px tracking.
-- Any copy change in one language must be mirrored in the other page.
+- Any copy change in one language must be mirrored in the other language file.
 
 ## Pending
 
 - `[X days]` to first shortlist, replacement guarantee terms (both pages).
 - Founder photo (placeholder box in About, 4:5).
-- "Book a hiring call" buttons point to `#book` — replace with the real booking link.
+- "Book a hiring call" buttons point to `#book` — replace `bookingUrl` in `src/lib/site.ts` with the real booking link.
 - Flat vector version of the logo for favicon/header (current favicon is a crop of the 3D emblem).
 - Optional: regenerate step-search and step-vetting with less wear; step-hire reads more as a shield than a key/badge.
 
 ## Generating new 3D illustrations (Gemini, with the logo attached)
 
-Fixed style: satin purple metal (#5F4C79 to #382E55), brushed brass trim (#A8875A), thin glowing cyan edge (#85D8E7), same armored plate language as the logo, clean surfaces, minimal wear, no rust, soft studio lighting from the top-left, subtle contact shadow, solid flat background #F5F3F8, single object, centered, 3/4 front view, no text. Export as WebP under ~200 KB into `img/` and use `loading="lazy"` except in the hero.
+Fixed style: satin purple metal (#5F4C79 to #382E55), brushed brass trim (#A8875A), thin glowing cyan edge (#85D8E7), same armored plate language as the logo, clean surfaces, minimal wear, no rust, soft studio lighting from the top-left, subtle contact shadow, solid flat background #F5F3F8, single object, centered, 3/4 front view, no text. Export as WebP under ~200 KB into `public/img/` and use `next/image`, which lazy-loads by default (hero: `loading="eager"`).
