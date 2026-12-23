@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Mirrors design/tokens.json. Tailwind's default colors and radii are removed
+   so only design-system values are available as utilities. */
+@theme {
+  --color-*: initial;
+  --color-bg: #f5f3f8;
+  --color-bg-alt: #eeeaf5;
+  --color-surface: #ffffff;
+  --color-line: #e4dfee;
+  --color-lavender: #b09cc3;
+  --color-violet: #3d1e6d;
+  --color-violet-line: #5a3e8c;
+  --color-ink: #1e1830;
+  --color-text: #3b3450;
+  --color-muted: #5f5675;
+  --color-subtle: #6b6380;
+  --color-teal: #156b7b;
+  --color-cyan: #85d8e7;
+  --color-brass: #7a5f35;
+  --color-on-violet: #ffffff;
+  --color-on-violet-muted: #d9d0e8;
+  --color-on-ink-muted: #c9c1d9;
+
+  --radius-*: initial;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-card-sm: 12px;
+  --radius-card: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+
+  --container-page: 1200px;
+  --container-narrow: 880px;
+
+  --animate-marquee: marquee 60s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}

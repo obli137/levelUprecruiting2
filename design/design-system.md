@@ -16,7 +16,7 @@ Hiring managers, CTOs y fundadores que necesitan ingenieros senior que ya trabaj
 - **Recruiter-led, AI-powered.** La IA nos hace más rápidos; el criterio es del reclutador.
 - **Sin anclaje geográfico.** No se habla de "LatAm → US" ni de zonas horarias en el mensaje principal.
 - **Frases cortas con datos reales:** "15 years recruiting tech talent", "50,000 engineers in our network". Nunca se inventa una métrica.
-- **Lo que falta confirmar va entre corchetes:** "[X days]", "[Replacement guarantee — your terms]".
+- **Lo que falta confirmar va entre corchetes:** "[Client name]".
 - **Sin exclamaciones ni superlativos vacíos** ("best", "world-class"). Sin emoji.
 - **Botones en sentence case:** "Book a hiring call". Links de tarjeta terminan en " →".
 - **Eyebrows en MAYÚSCULAS** con 1.5px de espaciado: "HOW IT WORKS".
@@ -44,7 +44,7 @@ Un fondo claro y continuo (`bg`), con bandas `bg-alt` para dar ritmo y una sola 
 - Contenedor `container` (1200px) centrado con gutter `space-8`. FAQ en `container-narrow` (880px).
 - Secciones principales con `space-24` arriba y abajo; secundarias y hero con `space-18`.
 - Grillas que se acomodan solas: roles con `repeat(auto-fit, minmax(240px, 1fr))`, pasos y servicios con filas flex que pasan a una columna en el celular.
-- Bajo 900px se oculta el menú del header; quedan logo, selector de idioma y botón.
+- Bajo 1040px se oculta el menú del header; quedan logo, selector de idioma y botón.
 
 ## Forma
 
