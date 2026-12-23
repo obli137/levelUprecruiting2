@@ -29,10 +29,7 @@ export const en: HomeContent = {
       { value: "$0", label: "upfront" },
     ],
   },
-  companies: {
-    label: "Talent teams built from scratch at",
-    names: ["Flux IT", "Truenorth", "Mindtech", "Patagonian"],
-  },
+  clients: { label: "Some of our clients" },
   roles: {
     eyebrow: "Roles we hire",
     title: "Senior engineers who ship, not just pass interviews.",

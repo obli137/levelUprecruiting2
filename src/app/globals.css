@@ -33,6 +33,13 @@
 
   --container-page: 1200px;
   --container-narrow: 880px;
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 @theme inline {

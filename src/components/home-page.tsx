@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { HomeContent } from "@/content/types";
 import { bookingUrl } from "@/lib/site";
+import { ClientLogos } from "./client-logos";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 import { ButtonLink, CardLink, Container, Eyebrow, SectionTitle } from "./ui";
@@ -11,7 +12,7 @@ export function HomePage({ content }: { content: HomeContent }) {
       <SiteHeader content={content} />
       <main>
         <Hero content={content} />
-        <Companies companies={content.companies} />
+        <ClientLogos label={content.clients.label} />
         <Roles roles={content.roles} />
         <HowItWorks how={content.how} />
         <Pricing pricing={content.pricing} />
@@ -62,21 +63,6 @@ function Hero({ content }: { content: HomeContent }) {
             className="aspect-[4/3] h-auto w-full object-cover"
           />
         </div>
-      </Container>
-    </section>
-  );
-}
-
-function Companies({ companies }: Pick<HomeContent, "companies">) {
-  return (
-    <section className="border-y border-line bg-surface py-7">
-      <Container className="flex flex-wrap items-center gap-x-11 gap-y-5">
-        <span className="text-[13px] font-medium text-subtle">{companies.label}</span>
-        {companies.names.map((name) => (
-          <span key={name} className="font-display text-[19px] font-semibold text-muted">
-            {name}
-          </span>
-        ))}
       </Container>
     </section>
   );

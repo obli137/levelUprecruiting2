@@ -18,7 +18,7 @@ export type HomeContent = {
     imageAlt: string;
     stats: { value: string; label: string }[];
   };
-  companies: { label: string; names: string[] };
+  clients: { label: string };
   roles: { eyebrow: string; title: string; cta: string; items: Item[] };
   how: {
     eyebrow: string;

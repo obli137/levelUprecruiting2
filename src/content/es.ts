@@ -29,10 +29,7 @@ export const es: HomeContent = {
       { value: "$0", label: "por adelantado" },
     ],
   },
-  companies: {
-    label: "Equipos de Talent armados desde cero en",
-    names: ["Flux IT", "Truenorth", "Mindtech", "Patagonian"],
-  },
+  clients: { label: "Algunos de nuestros clientes" },
   roles: {
     eyebrow: "Roles que cubrimos",
     title: "Ingenieros senior que entregan, no solo que pasan entrevistas.",
