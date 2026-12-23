@@ -62,4 +62,3 @@ Search for `[` in `src/content/` to find placeholders that still need real data:
 - First shortlist time (`[X days]` / `[X días]`)
 - Replacement guarantee terms
 - Founder photo (`photoPlaceholder`, shown as a box in About)
-- Booking link: `bookingUrl` in `src/lib/site.ts` (currently `#book`)

@@ -1,4 +1,4 @@
 export const siteUrl = "https://hrlevel-up.com";
 
-// Pending: replace with the real booking link. Every "Book a hiring call" button uses it.
-export const bookingUrl = "#book";
+// Every "Book a hiring call" button and role link uses it.
+export const bookingUrl = "https://calendly.com/marianolevelup/30min";

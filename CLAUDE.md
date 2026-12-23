@@ -8,6 +8,7 @@ Web app for levelUp, a tech recruiting agency: "Tech recruiting for the AI era".
 - `src/app/(en)` = English (main, `/`). `src/app/(es)/es` = Spanish (`/es`). The header selector "EN · ES" links them. Each has its own root layout.
 - All copy lives in `src/content/en.ts` and `src/content/es.ts`, never in components. Both share the type in `types.ts`.
 - Colors and radii come from the Tailwind theme in `src/app/globals.css`, which mirrors `design/tokens.json`. Change both together.
+- Booking link (Calendly): `bookingUrl` in `src/lib/site.ts`. Every booking button and card link uses it.
 - Images are served as they are (`images.unoptimized`), so their background stays exactly `bg`.
 - Supabase clients: `src/lib/supabase/server.ts` and `client.ts`. No page uses them yet. Row Level Security on every table.
 - Preview: `npm run dev`. Before pushing: `npm run lint && npm run typecheck && npm run build`.
@@ -38,7 +39,6 @@ Read `design/design-system.md` and `design/tokens.json` before changing anything
 
 - `[X days]` to first shortlist, replacement guarantee terms (both pages).
 - Founder photo (placeholder box in About, 4:5).
-- "Book a hiring call" buttons point to `#book` — replace `bookingUrl` in `src/lib/site.ts` with the real booking link.
 - Flat vector version of the logo for favicon/header (current favicon is a crop of the 3D emblem).
 - Optional: regenerate step-search and step-vetting with less wear; step-hire reads more as a shield than a key/badge.
 
