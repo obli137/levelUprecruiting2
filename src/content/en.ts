@@ -1,5 +1,7 @@
 import type { HomeContent } from "./types";
+import { consultingPath } from "@/lib/consulting";
 import { atsUrl } from "@/lib/site";
+import { consultingEn } from "./consulting/en";
 
 export const en: HomeContent = {
   locale: "en",
@@ -92,7 +94,11 @@ export const en: HomeContent = {
     eyebrow: "Beyond hiring",
     title: "More from levelUp",
     items: [
-      { title: "AI for HR teams", text: "Consulting to bring AI into your recruiting process." },
+      {
+        title: "AI for HR teams",
+        text: "Consulting to bring AI into your recruiting process.",
+        link: { label: "See the programs →", href: consultingPath("en") },
+      },
       { title: "levelUp HR Academy", text: "Training for recruiters and HR leaders." },
       {
         title: "Free ATS",
@@ -129,6 +135,7 @@ export const en: HomeContent = {
     title: "Your next senior engineer is already in our network.",
     text: "Tell us the role. You pay when they start.",
   },
+  consulting: consultingEn,
   aboutPage: {
     metaTitle: "About us",
     eyebrow: "About us",

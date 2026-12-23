@@ -3,6 +3,7 @@ import type { HomeContent } from "@/content/types";
 import { aboutPath } from "@/lib/blog";
 import { bookingUrl } from "@/lib/site";
 import { ClientLogos } from "./client-logos";
+import { FaqList } from "./faq-list";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 import { ButtonLink, CardLink, Container, Eyebrow, SectionTitle } from "./ui";
@@ -209,14 +210,7 @@ function Faq({ faq }: Pick<HomeContent, "faq">) {
       <Container narrow>
         <Eyebrow>{faq.eyebrow}</Eyebrow>
         <SectionTitle className="mb-6">{faq.title}</SectionTitle>
-        {faq.items.map((item) => (
-          <details key={item.question} className="border-t border-line last:border-b">
-            <summary className="cursor-pointer list-none py-5 text-[17px] font-semibold">
-              {item.question}
-            </summary>
-            <p className="mb-5 text-muted">{item.answer}</p>
-          </details>
-        ))}
+        <FaqList items={faq.items} />
       </Container>
     </section>
   );

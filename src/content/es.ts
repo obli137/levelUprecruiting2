@@ -1,5 +1,7 @@
 import type { HomeContent } from "./types";
+import { consultingPath } from "@/lib/consulting";
 import { atsUrl } from "@/lib/site";
+import { consultingEs } from "./consulting/es";
 
 export const es: HomeContent = {
   locale: "es",
@@ -101,6 +103,7 @@ export const es: HomeContent = {
       {
         title: "IA para equipos de HR",
         text: "Consultoría para sumar IA a tu proceso de reclutamiento.",
+        link: { label: "Ver los programas →", href: consultingPath("es") },
       },
       { title: "levelUp HR Academy", text: "Formación para reclutadores y líderes de HR." },
       {
@@ -138,6 +141,7 @@ export const es: HomeContent = {
     title: "Tu próximo ingeniero senior ya está en nuestra red.",
     text: "Contanos el rol. Pagás cuando empieza.",
   },
+  consulting: consultingEs,
   aboutPage: {
     metaTitle: "Nosotros",
     eyebrow: "Nosotros",

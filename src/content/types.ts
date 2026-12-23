@@ -1,4 +1,5 @@
 import type { Topic } from "./blog/types";
+import type { ConsultingContent } from "./consulting/types";
 
 export type Locale = "en" | "es";
 
@@ -64,6 +65,7 @@ export type HomeContent = {
     };
     closing: { title: string; text: string };
   };
+  consulting: ConsultingContent;
   blog: {
     eyebrow: string;
     title: string;

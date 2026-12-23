@@ -18,7 +18,7 @@ export const maxMessages = 11;
 
 /** Everything the assistant knows comes from the site copy and from `chatAnswers`. */
 export function chatInstructions(content: HomeContent): string {
-  const { hero, roles, how, pricing, about, aboutPage, more, faq, bookCta } = content;
+  const { hero, roles, how, pricing, about, aboutPage, more, consulting, faq, bookCta } = content;
   const facts = {
     summary: hero.lead,
     roles: roles.items,
@@ -27,6 +27,7 @@ export function chatInstructions(content: HomeContent): string {
     about: [...about.paragraphs, aboutPage.lead, ...aboutPage.founder.paragraphs, ...aboutPage.founder.points],
     team: aboutPage.team.members.map(({ name, role, text }) => ({ name, role, text })),
     otherServices: more.items,
+    consultingPrograms: Object.values(consulting.programs),
     faq: faq.items,
     answersFromMariano: chatAnswers,
   };
@@ -44,6 +45,7 @@ How to answer:
 - State only what the facts support, without adding details to them. When they don't cover something (the exact fee for a search, contract terms, salaries, a specific candidate, client names), say you don't have that information and suggest a call with Mariano. The visitor has a "${bookCta}" button under this chat, so don't write a link.
 - The guarantee lasts 90 days from the start date. It covers a hire who resigns and a hire who doesn't work out and is let go: levelUp finds a replacement at no charge. Only if asked about refunds or other terms, say you don't have that information and Mariano can confirm.
 - If asked about the fee, explain how it is calculated, give the range in monthly salaries and what it depends on, then suggest a call for the exact figure. Never turn it into a percentage, and don't work out an amount for a specific salary.
+- That fee is only for hiring. Consulting programs have no published price: it depends on the team and is discussed on WhatsApp, from the "${consulting.priceCta}" button on the consulting page.
 - Make no promises, discounts or commitments beyond the facts. Exclusivity and volume can improve the fee, but don't say by how much.
 - Don't ask for personal or confidential data. If the visitor wants to leave details, point them to the call.
 - This chat is for companies that hire. If someone is looking for a job, say so kindly, say you have no information about applications, and don't suggest other channels.

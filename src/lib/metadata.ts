@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import type { Post } from "@/content/blog/types";
+import type { ProgramId } from "@/content/consulting/types";
 import type { HomeContent, Locale } from "@/content/types";
 import { aboutPath, blogPath, homePath, postPath } from "./blog";
+import { consultingPath, programPath } from "./consulting";
 import { siteUrl } from "./site";
 
 function pageMetadata(
@@ -33,6 +35,25 @@ export function aboutMetadata({ locale, aboutPage }: HomeContent): Metadata {
     { en: aboutPath("en"), es: aboutPath("es") },
     `${aboutPage.metaTitle} — levelUp`,
     aboutPage.lead,
+  );
+}
+
+export function consultingMetadata({ locale, consulting }: HomeContent): Metadata {
+  return pageMetadata(
+    locale,
+    { en: consultingPath("en"), es: consultingPath("es") },
+    `${consulting.metaTitle} — levelUp`,
+    consulting.description,
+  );
+}
+
+export function programMetadata({ locale, consulting }: HomeContent, id: ProgramId): Metadata {
+  const { name, description } = consulting.programs[id];
+  return pageMetadata(
+    locale,
+    { en: programPath("en", id), es: programPath("es", id) },
+    `${name} — levelUp`,
+    description,
   );
 }
 
