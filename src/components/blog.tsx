@@ -137,7 +137,7 @@ export function BlogPost({ content, post }: { content: HomeContent; post: Post }
           </div>
         </Container>
       </article>
-      <ClosingCard closing={closing} cta={content.bookCta} />
+      <ClosingCard closing={closing} cta={content.contactCta} />
     </PageShell>
   );
 }

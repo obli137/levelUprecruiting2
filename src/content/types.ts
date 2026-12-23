@@ -10,7 +10,7 @@ export type HomeContent = {
   locale: Locale;
   meta: { title: string; description: string };
   emblemAlt: string;
-  bookCta: string;
+  contactCta: string;
   nav: { how: string; roles: string; pricing: string; about: string; more: string; blog: string };
   hero: {
     eyebrow: string;

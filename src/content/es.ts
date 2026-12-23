@@ -11,7 +11,7 @@ export const es: HomeContent = {
       "Reclutamiento tech con reclutadores al frente y potenciado con IA. Ingenieros senior que ya construyen con IA. Pagás cuando empiezan.",
   },
   emblemAlt: "Emblema de levelUp",
-  bookCta: "Agendá una llamada",
+  contactCta: "Escribinos por WhatsApp",
   nav: {
     how: "Cómo funciona",
     roles: "Roles",
@@ -211,7 +211,7 @@ export const es: HomeContent = {
     open: "Hacé una pregunta",
     close: "Cerrar chat",
     title: "Preguntale a levelUp",
-    note: "Asistente de IA. Puede equivocarse; confirmá los detalles en una llamada.",
+    note: "Asistente de IA. Puede equivocarse; confirmá los detalles por WhatsApp.",
     greeting:
       "Hola, soy el asistente de IA de levelUp. Preguntame sobre el proceso, los precios o la garantía.",
     questions: ["¿Cómo funciona el precio?", "¿En cuánto tiempo vemos candidatos?", "¿Qué roles cubren?"],
@@ -219,7 +219,7 @@ export const es: HomeContent = {
     placeholder: "Escribí tu pregunta",
     send: "Enviar",
     typing: "Escribiendo una respuesta",
-    error: "Ahora no puedo responder. Probá de nuevo o agendá una llamada y preguntale directo a Mariano.",
+    error: "Ahora no puedo responder. Probá de nuevo o escribinos por WhatsApp.",
   },
   footer: { tagline: "Reclutamiento tech para la era de la IA" },
 };

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { HomeContent, Locale } from "@/content/types";
 import { maxMessages, maxQuestionLength, type Ask, type ChatMessage } from "@/lib/chat";
-import { bookingUrl } from "@/lib/site";
+import { whatsappUrl } from "@/lib/site";
 import { ButtonLink } from "./ui";
 
 const askServer: Ask = async (request, onText, signal) => {
@@ -26,9 +26,9 @@ const askServer: Ask = async (request, onText, signal) => {
   if (!text.trim()) throw new Error("Chat returned no text");
 };
 
-export function ChatWidget({ chat, bookCta, locale, ask = askServer }: {
+export function ChatWidget({ chat, contactCta, locale, ask = askServer }: {
   chat: HomeContent["chat"];
-  bookCta: string;
+  contactCta: string;
   locale: Locale;
   /** Replaced in the static preview, which has no server. */
   ask?: Ask;
@@ -180,8 +180,8 @@ export function ChatWidget({ chat, bookCta, locale, ask = askServer }: {
               </button>
             </form>
             <div className="mt-3 *:w-full *:justify-center">
-              <ButtonLink href={bookingUrl} variant="secondary" compact>
-                {bookCta}
+              <ButtonLink href={whatsappUrl} variant="secondary" compact>
+                {contactCta}
               </ButtonLink>
             </div>
           </div>

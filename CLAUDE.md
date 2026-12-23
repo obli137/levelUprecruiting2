@@ -8,11 +8,12 @@ Web app for levelUp, a tech recruiting agency: "Tech recruiting for the AI era".
 - `src/app/(en)` = English (main, `/`). `src/app/(es)/es` = Spanish (`/es`). The header selector "EN · ES" links them. Each has its own root layout.
 - All copy lives in `src/content/en.ts` and `src/content/es.ts`, never in components. Both share the type in `types.ts`.
 - Colors and radii come from the Tailwind theme in `src/app/globals.css`, which mirrors `design/tokens.json`. Change both together.
-- Booking link (Calendly): `bookingUrl` in `src/lib/site.ts`. Every booking button and card link uses it.
+- Contact link (WhatsApp): `whatsappUrl` in `src/lib/site.ts`. Every contact button and card link uses it. Mariano replaced Calendly with it, so do not add booking links.
+- Logo: `public/img/logo.svg`, traced from the PNG Mariano sent (#472682, its own color). Used in the header; the footer keeps the text wordmark.
 - Client logos: files in `public/img/clients/`, list in `src/content/clients.ts`. Gray in the carousel, original color on hover.
 - Blog: `/blog` and `/es/blog`. One folder per post in `src/content/blog/`: `index.ts` (date, topics, slugs, titles, excerpts, cover) plus the text in `es.md` and `en.md`; listed in `src/content/blog/index.ts` (newest first). The posts are Mariano's LinkedIn newsletter "Bitácora del Reclutador": the Spanish text is his, so do not rewrite it. Skip editions that only announce an event, a course or a product. Covers are flat SVGs in `public/img/blog/`, 1200×630. The topic filter works with CSS only; topics are defined in `types.ts` and named in `en.ts`/`es.ts`.
 - About page: `/about` and `/es/about` (`aboutPage` in the content files), copied from Mariano's earlier site at his request. Team photos in `public/img/team/`.
-- AI consulting: `/consulting` and `/es/consultoria`, plus one page per program. Text in `src/content/consulting/`, copied from Mariano's academy site at his request. Its "Ask for pricing" buttons go to WhatsApp (`whatsappUrl`), not to Calendly. The "AI for HR teams" card on the home links here.
+- AI consulting: `/consulting` and `/es/consultoria`, plus one page per program. Text in `src/content/consulting/`, copied from Mariano's academy site at his request. The "AI for HR teams" card on the home links here.
 - Chat: `src/components/chat-widget.tsx` (floating button), `src/app/api/chat/route.ts` (Claude API), instructions in `src/lib/chat.ts`. It knows the site copy plus the answers Mariano gave for the chat, in `src/content/chat.ts`. Update those files, not the prompt. Hidden when `ANTHROPIC_API_KEY` is missing at build time.
 - Images are served as they are (`images.unoptimized`), so their background stays exactly `bg`.
 - Supabase clients: `src/lib/supabase/server.ts` and `client.ts`. No page uses them yet. Row Level Security on every table.
@@ -32,7 +33,7 @@ Read `design/design-system.md` and `design/tokens.json` before changing anything
 
 ## Copy rules
 
-- English first; Spanish uses voseo ("Pagás cuando empieza", "Agendá una llamada").
+- English first; Spanish uses voseo ("Pagás cuando empieza", "Escribinos por WhatsApp").
 - Hook: "Pay when they start." Never publish percentages.
 - "Recruiter-led, AI-powered." No geographic anchoring (no "LatAm → US", no time-zone pitch). Exception: the About page, whose text Mariano asked to copy as it was.
 - Guarantee: 90 days from the start date; if the hire resigns, free replacement. It covers resignation only, so do not word it more broadly.
@@ -45,7 +46,7 @@ Read `design/design-system.md` and `design/tokens.json` before changing anything
 ## Pending
 
 - Name of the client with the X and check mark logo (`[Client name]` in `src/content/clients.ts`, used as alt text).
-- Flat vector version of the logo for favicon/header (current favicon is a crop of the 3D emblem).
+- Favicon: still a crop of the 3D emblem; the flat mark is in `public/img/logo.svg`.
 - Optional: regenerate step-search and step-vetting with less wear; step-hire reads more as a shield than a key/badge.
 
 ## Generating new 3D illustrations (Gemini, with the logo attached)

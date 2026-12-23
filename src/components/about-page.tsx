@@ -25,7 +25,7 @@ export function AboutPage({ content }: { content: HomeContent }) {
         photoCaption={aboutPage.photoCaption}
       />
       <Team team={aboutPage.team} />
-      <ClosingCard closing={aboutPage.closing} cta={content.bookCta} />
+      <ClosingCard closing={aboutPage.closing} cta={content.contactCta} />
     </PageShell>
   );
 }

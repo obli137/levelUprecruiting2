@@ -53,7 +53,7 @@ export function ConsultingPage({ content }: { content: HomeContent }) {
           </ul>
         </Container>
       </section>
-      <ClosingCard closing={consulting.closing} cta={consulting.priceCta} href={whatsappUrl} />
+      <ClosingCard closing={consulting.closing} cta={consulting.priceCta} />
     </PageShell>
   );
 }
@@ -146,7 +146,7 @@ export function ProgramPage({ content, id }: { content: HomeContent; id: Program
           <FaqList items={program.faq} />
         </Container>
       </section>
-      <ClosingCard closing={consulting.closing} cta={consulting.priceCta} href={whatsappUrl} />
+      <ClosingCard closing={consulting.closing} cta={consulting.priceCta} />
     </PageShell>
   );
 }

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { HomeContent } from "@/content/types";
 import { aboutPath } from "@/lib/blog";
-import { bookingUrl } from "@/lib/site";
+import { whatsappUrl } from "@/lib/site";
 import { ClientLogos } from "./client-logos";
 import { FaqList } from "./faq-list";
 import { SiteFooter } from "./site-footer";
@@ -29,7 +29,7 @@ export function HomePage({ content }: { content: HomeContent }) {
 }
 
 function Hero({ content }: { content: HomeContent }) {
-  const { hero, bookCta } = content;
+  const { hero, contactCta } = content;
   return (
     <section id="top" className="pt-18 pb-16">
       <Container className="flex flex-wrap items-center gap-12">
@@ -40,7 +40,7 @@ function Hero({ content }: { content: HomeContent }) {
           </h1>
           <p className="mb-8 max-w-[540px] text-[19px] text-muted">{hero.lead}</p>
           <div className="mb-10 flex flex-wrap gap-3">
-            <ButtonLink href={bookingUrl}>{bookCta}</ButtonLink>
+            <ButtonLink href={whatsappUrl}>{contactCta}</ButtonLink>
             <ButtonLink href="#roles" variant="secondary">
               {hero.rolesCta}
             </ButtonLink>
@@ -81,7 +81,7 @@ function Roles({ roles }: Pick<HomeContent, "roles">) {
             <div key={role.title} className="rounded-card border border-line bg-surface p-7">
               <h3 className="mb-2 font-display text-[21px] font-bold">{role.title}</h3>
               <p className="mb-[18px] text-[15px] text-muted">{role.text}</p>
-              <CardLink href={bookingUrl} className="text-[15px]">
+              <CardLink href={whatsappUrl} className="text-[15px]">
                 {roles.cta}
               </CardLink>
             </div>
@@ -166,7 +166,7 @@ function About({ about, pageHref }: Pick<HomeContent, "about"> & { pageHref: str
             </p>
           ))}
           <div className="flex flex-wrap gap-x-7 gap-y-3">
-            <CardLink href={bookingUrl}>{about.cta}</CardLink>
+            <CardLink href={whatsappUrl}>{about.cta}</CardLink>
             <CardLink href={pageHref}>{about.pageCta}</CardLink>
           </div>
         </div>
@@ -218,7 +218,7 @@ function Faq({ faq }: Pick<HomeContent, "faq">) {
 
 function Closing({ content }: { content: HomeContent }) {
   return (
-    <section id="book" className="pb-24">
+    <section id="contact" className="pb-24">
       <Container>
         <div className="flex flex-wrap items-center gap-8 rounded-2xl border border-line bg-surface p-12">
           <Image
@@ -231,7 +231,7 @@ function Closing({ content }: { content: HomeContent }) {
           <div className="min-w-0 flex-[1_1_360px]">
             <SectionTitle>{content.closing.title}</SectionTitle>
             <p className="mb-6 text-[17px] text-muted">{content.closing.text}</p>
-            <ButtonLink href={bookingUrl}>{content.bookCta}</ButtonLink>
+            <ButtonLink href={whatsappUrl}>{content.contactCta}</ButtonLink>
           </div>
         </div>
       </Container>

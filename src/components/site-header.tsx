@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { HomeContent, Locale } from "@/content/types";
 import { aboutPath, blogPath, homePath } from "@/lib/blog";
-import { bookingUrl } from "@/lib/site";
-import { ButtonLink, Container, Wordmark } from "./ui";
+import { whatsappUrl } from "@/lib/site";
+import { ButtonLink, Container } from "./ui";
 
 export function SiteHeader({
   content,
@@ -19,17 +19,16 @@ export function SiteHeader({
 
   return (
     <header className="border-b border-line bg-bg">
-      <Container className="flex h-[76px] items-center gap-7">
-        <a href={`${home}#top`} className="flex items-center gap-2.5">
+      <Container className="flex h-[76px] items-center gap-7 max-sm:gap-3">
+        <a href={`${home}#top`} className="flex-none">
           <Image
-            src="/img/cta-emblem.webp"
-            alt={content.emblemAlt}
-            width={44}
-            height={44}
+            src="/img/logo.svg"
+            alt="levelUp"
+            width={152}
+            height={40}
             loading="eager"
-            className="size-11 max-w-none object-cover"
+            className="h-10 w-auto max-w-none max-sm:h-7"
           />
-          <Wordmark />
         </a>
         <nav className="ml-auto flex gap-[26px] text-[15px] font-medium whitespace-nowrap text-text max-[1040px]:hidden">
           <a href={`${home}#how`}>{nav.how}</a>
@@ -40,13 +39,15 @@ export function SiteHeader({
           <Link href={blogPath(locale)}>{nav.blog}</Link>
         </nav>
         <div className="ml-auto flex items-center gap-3.5">
-          <span className="text-[13px] font-semibold text-violet">
+          <span className="text-[13px] font-semibold whitespace-nowrap text-violet">
             {locale === "en" ? "EN" : <Link href={languagePaths.en} className={otherLanguage}>EN</Link>}
             {" · "}
             {locale === "es" ? "ES" : <Link href={languagePaths.es} className={otherLanguage}>ES</Link>}
           </span>
-          <ButtonLink href={bookingUrl} compact>
-            {content.bookCta}
+          <ButtonLink href={whatsappUrl} compact>
+            {/* The full label doesn't fit on one line on phones. */}
+            <span className="max-sm:hidden">{content.contactCta}</span>
+            <span className="sm:hidden">WhatsApp</span>
           </ButtonLink>
         </div>
       </Container>

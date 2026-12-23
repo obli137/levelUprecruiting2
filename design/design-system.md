@@ -11,14 +11,14 @@ Hiring managers, CTOs y fundadores que necesitan ingenieros senior que ya trabaj
 ## Voz y contenido
 
 - **Idioma:** inglés como versión principal (`/`), español como segunda (`/es/`). Selector "EN · ES" en el header; el idioma activo va en violet y el otro es un link.
-- **Español con voseo:** "Pagás cuando empieza", "Agendá una llamada".
+- **Español con voseo:** "Pagás cuando empieza", "Escribinos por WhatsApp".
 - **El modelo comercial es el gancho:** "Pay when they start." / "Pagás cuando empieza." Aparece en el hero, en Precios, en el FAQ y en el cierre. No se publican porcentajes.
 - **Recruiter-led, AI-powered.** La IA nos hace más rápidos; el criterio es del reclutador.
 - **Sin anclaje geográfico.** No se habla de "LatAm → US" ni de zonas horarias en el mensaje principal.
 - **Frases cortas con datos reales:** "15 years recruiting tech talent", "50,000 engineers in our network". Nunca se inventa una métrica.
 - **Lo que falta confirmar va entre corchetes:** "[Client name]".
 - **Sin exclamaciones ni superlativos vacíos** ("best", "world-class"). Sin emoji.
-- **Botones en sentence case:** "Book a hiring call". Links de tarjeta terminan en " →".
+- **Botones en sentence case:** "Chat on WhatsApp". Links de tarjeta terminan en " →".
 - **Eyebrows en MAYÚSCULAS** con 1.5px de espaciado: "HOW IT WORKS".
 
 ## Color
@@ -62,7 +62,8 @@ La pieza distintiva del sistema. Son objetos de la misma familia que el logo: pl
 
 ## Marca
 
-- **Wordmark:** "level" en `ink` + "Up" en `violet` (en `cyan` sobre fondo oscuro), Space Grotesk 700.
+- **Logo (header):** `public/img/logo.svg`, 40px de alto, 28px en celular.
+- **Wordmark (footer):** "level" en `ink` + "Up" en `violet` (en `cyan` sobre fondo oscuro), Space Grotesk 700.
 - **Emblema:** el visor 3D. En tamaños menores a ~64px se pierde: falta una versión plana en vector para favicon, header y redes. El favicon actual es un recorte del emblema 3D (grupo Brand).
 
 ## Accesibilidad
