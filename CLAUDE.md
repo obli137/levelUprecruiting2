@@ -26,7 +26,7 @@ Read `design/design-system.md` and `design/tokens.json` before changing anything
 - `violet #3D1E6D` = brand (primary button, Pricing band, stats). `teal #156B7B` = accent on light backgrounds. `cyan #85D8E7` only on violet or ink. `brass #7A5F35` for step numbers.
 - Space Grotesk for headings and numbers, Inter for everything else (Google Fonts).
 - 1px `line` borders, no shadows. Rounded corners per the radius tokens.
-- 3D illustrations only in: hero, the three How it works steps, the closing CTA. Everything else stays flat.
+- 3D illustrations only in: hero, the three How it works steps, the closing CTA, plus the chat bot (`public/img/chat-bot.webp`, chosen by Mariano). Everything else stays flat.
 - Every text/background pair must pass 4.5:1.
 
 ## Copy rules

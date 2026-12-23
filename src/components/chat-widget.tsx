@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { HomeContent, Locale } from "@/content/types";
 import { maxMessages, maxQuestionLength, type Ask, type ChatMessage } from "@/lib/chat";
@@ -39,12 +40,16 @@ export function ChatWidget({ chat, bookCta, locale, ask = askServer }: {
   const [draft, setDraft] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  /** The chat was open, so closing it moves the focus back to the button. */
+  const returnFocus = useRef(false);
   const log = useRef<HTMLDivElement>(null);
   const request = useRef<AbortController>(null);
   const busy = answer !== null;
 
   useEffect(() => {
     if (open) input.current?.focus();
+    else if (returnFocus.current) toggle.current?.focus();
+    returnFocus.current = open;
   }, [open]);
 
   useEffect(() => {
@@ -52,11 +57,6 @@ export function ChatWidget({ chat, bookCta, locale, ask = askServer }: {
   }, [messages, answer, failed, open]);
 
   useEffect(() => () => request.current?.abort(), []);
-
-  function close() {
-    setOpen(false);
-    toggle.current?.focus();
-  }
 
   async function send(text: string) {
     const question = text.trim();
@@ -99,18 +99,34 @@ export function ChatWidget({ chat, bookCta, locale, ask = askServer }: {
     <div
       className="fixed right-5 bottom-5 z-50 flex flex-col items-end gap-3 max-sm:right-4 max-sm:bottom-4"
       onKeyDown={(event) => {
-        if (event.key === "Escape" && open) close();
+        if (event.key === "Escape" && open) setOpen(false);
       }}
     >
       {open && (
         <section
-          id="chat-panel"
           aria-label={chat.title}
-          className="flex h-[560px] max-h-[calc(100dvh-112px)] w-[380px] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-lg border border-lavender bg-surface"
+          className="flex h-[560px] max-h-[calc(100dvh-40px)] w-[380px] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-lg border border-lavender bg-surface"
         >
-          <div className="bg-violet px-5 py-4 text-on-violet">
-            <h2 className="font-display text-[18px] font-semibold">{chat.title}</h2>
-            <p className="text-[13px] text-on-violet-muted">{chat.note}</p>
+          <div className="flex items-start gap-3 bg-violet py-4 pr-2 pl-5 text-on-violet">
+            <Avatar className="size-13" />
+            <div className="min-w-0 grow">
+              <h2 className="font-display text-[18px] font-semibold">{chat.title}</h2>
+              <p className="text-[13px] leading-[1.45] text-on-violet-muted">{chat.note}</p>
+            </div>
+            <button
+              type="button"
+              aria-label={chat.close}
+              onClick={() => setOpen(false)}
+              className="-mt-2 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md hover:bg-violet-line focus-visible:outline-2 focus-visible:outline-cyan"
+            >
+              <svg
+                aria-hidden
+                viewBox="0 0 24 24"
+                className="size-5 fill-none stroke-current stroke-2 [stroke-linecap:round]"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
           </div>
           <div
             ref={log}
@@ -171,29 +187,45 @@ export function ChatWidget({ chat, bookCta, locale, ask = askServer }: {
           </div>
         </section>
       )}
-      <button
-        ref={toggle}
-        type="button"
-        aria-expanded={open}
-        aria-controls={open ? "chat-panel" : undefined}
-        onClick={() => (open ? close() : setOpen(true))}
-        className="inline-flex min-h-13 cursor-pointer items-center gap-2.5 rounded-lg border border-lavender bg-violet px-5 text-[15px] font-semibold text-on-violet hover:bg-violet-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
-      >
-        <svg aria-hidden viewBox="0 0 24 24" className="size-5 fill-none stroke-cyan stroke-2 [stroke-linecap:round] [stroke-linejoin:round]">
-          {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />}
-        </svg>
-        {open ? chat.close : chat.open}
-      </button>
+      {!open && (
+        <button
+          ref={toggle}
+          type="button"
+          onClick={() => setOpen(true)}
+          className="group flex cursor-pointer items-center gap-3 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+        >
+          <span className="rounded-md border border-line bg-surface px-3.5 py-2 text-[15px] font-semibold text-violet group-hover:border-lavender max-sm:sr-only">
+            {chat.open}
+          </span>
+          <Avatar className="size-19 max-sm:size-16" />
+        </button>
+      )}
     </div>
   );
 }
 
 function Bubble({ role, children }: { role: ChatMessage["role"]; children: string }) {
-  const look =
-    role === "user" ? "self-end bg-violet text-on-violet" : "self-start bg-bg-alt text-text";
+  const text = "min-w-0 rounded-card-sm px-4 py-2.5 break-words whitespace-pre-wrap";
+  if (role === "user") {
+    return <p className={`max-w-[85%] self-end bg-violet text-on-violet ${text}`}>{children}</p>;
+  }
   return (
-    <p className={`max-w-[85%] rounded-card-sm px-4 py-2.5 break-words whitespace-pre-wrap ${look}`}>
-      {children}
-    </p>
+    <div className="flex max-w-[92%] items-start gap-2 self-start">
+      <Avatar className="mt-1 size-9" />
+      <p className={`bg-bg-alt text-text ${text}`}>{children}</p>
+    </div>
+  );
+}
+
+function Avatar({ className }: { className: string }) {
+  return (
+    <Image
+      src="/img/chat-bot.webp"
+      alt=""
+      width={256}
+      height={256}
+      loading="eager"
+      className={`max-w-none shrink-0 ${className}`}
+    />
   );
 }
