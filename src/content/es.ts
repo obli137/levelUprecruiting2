@@ -79,7 +79,7 @@ export const es: HomeContent = {
     items: [
       { value: "$0", text: "para empezar una búsqueda" },
       { value: "1", text: "único pago, cuando la persona empieza" },
-      { value: "[X]", text: "[Garantía de reemplazo — tus condiciones]" },
+      { value: "90 días", text: "de garantía: si renuncia, reemplazo gratis" },
     ],
   },
   about: {
@@ -125,8 +125,9 @@ export const es: HomeContent = {
         answer: "[Primera terna en X días — tus condiciones]",
       },
       {
-        question: "¿Qué pasa si la contratación no funciona?",
-        answer: "[Garantía de reemplazo — tus condiciones]",
+        question: "¿Qué pasa si la persona renuncia?",
+        answer:
+          "Tenés 90 días de garantía desde la fecha de ingreso. Si renuncia en ese plazo, la reemplazamos gratis.",
       },
     ],
   },

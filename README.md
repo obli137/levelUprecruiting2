@@ -61,4 +61,3 @@ Turn on Row Level Security on every table: the publishable key is public. When y
 Search for `[` in `src/content/` to find placeholders that still need real data:
 
 - First shortlist time (`[X days]` / `[X días]`)
-- Replacement guarantee terms

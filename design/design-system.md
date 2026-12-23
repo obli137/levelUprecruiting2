@@ -16,7 +16,7 @@ Hiring managers, CTOs y fundadores que necesitan ingenieros senior que ya trabaj
 - **Recruiter-led, AI-powered.** La IA nos hace más rápidos; el criterio es del reclutador.
 - **Sin anclaje geográfico.** No se habla de "LatAm → US" ni de zonas horarias en el mensaje principal.
 - **Frases cortas con datos reales:** "15 years recruiting tech talent", "50,000 engineers in our network". Nunca se inventa una métrica.
-- **Lo que falta confirmar va entre corchetes:** "[X days]", "[Replacement guarantee — your terms]".
+- **Lo que falta confirmar va entre corchetes:** "[X days]".
 - **Sin exclamaciones ni superlativos vacíos** ("best", "world-class"). Sin emoji.
 - **Botones en sentence case:** "Book a hiring call". Links de tarjeta terminan en " →".
 - **Eyebrows en MAYÚSCULAS** con 1.5px de espaciado: "HOW IT WORKS".

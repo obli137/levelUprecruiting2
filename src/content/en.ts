@@ -73,7 +73,7 @@ export const en: HomeContent = {
     items: [
       { value: "$0", text: "to start a search" },
       { value: "1", text: "fee, only when your hire starts" },
-      { value: "[X]", text: "[Replacement guarantee — your terms]" },
+      { value: "90 days", text: "of guarantee: if they resign, we replace them for free" },
     ],
   },
   about: {
@@ -113,8 +113,9 @@ export const en: HomeContent = {
         answer: "[First shortlist in X days — your terms]",
       },
       {
-        question: "What if the hire doesn't work out?",
-        answer: "[Replacement guarantee — your terms]",
+        question: "What if the person resigns?",
+        answer:
+          "You have a 90-day guarantee from their start date. If they resign in that time, we replace them for free.",
       },
     ],
   },

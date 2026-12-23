@@ -32,6 +32,7 @@ Read `design/design-system.md` and `design/tokens.json` before changing anything
 - English first; Spanish uses voseo ("Pagás cuando empieza", "Agendá una llamada").
 - Hook: "Pay when they start." Never publish percentages.
 - "Recruiter-led, AI-powered." No geographic anchoring (no "LatAm → US", no time-zone pitch).
+- Guarantee: 90 days from the start date; if the hire resigns, free replacement. It covers resignation only, so do not word it more broadly.
 - Real numbers only: 15 years recruiting tech talent, 50,000 engineers in the network. Never invent metrics.
 - Unknown facts stay in brackets until Mariano confirms them.
 - No exclamation marks, no "best/world-class", no emoji. Buttons in sentence case; card links end with " →"; eyebrows uppercase with 1.5px tracking.
@@ -39,7 +40,7 @@ Read `design/design-system.md` and `design/tokens.json` before changing anything
 
 ## Pending
 
-- `[X days]` to first shortlist, replacement guarantee terms (both pages).
+- `[X days]` to first shortlist (both pages).
 - Name of the client with the X and check mark logo (`[Client name]` in `src/content/clients.ts`, used as alt text).
 - Flat vector version of the logo for favicon/header (current favicon is a crop of the 3D emblem).
 - Optional: regenerate step-search and step-vetting with less wear; step-hire reads more as a shield than a key/badge.
