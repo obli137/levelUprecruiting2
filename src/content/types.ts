@@ -8,7 +8,7 @@ export type HomeContent = {
   meta: { title: string; description: string };
   emblemAlt: string;
   bookCta: string;
-  nav: { how: string; roles: string; pricing: string; about: string; more: string };
+  nav: { how: string; roles: string; pricing: string; about: string; more: string; blog: string };
   hero: {
     eyebrow: string;
     title: string;
@@ -41,5 +41,12 @@ export type HomeContent = {
   more: { eyebrow: string; title: string; items: Item[] };
   faq: { eyebrow: string; title: string; items: { question: string; answer: string }[] };
   closing: { title: string; text: string };
+  blog: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    readCta: string;
+    backCta: string;
+  };
   footer: { tagline: string };
 };

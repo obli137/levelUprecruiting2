@@ -10,6 +10,7 @@ Web app for levelUp, a tech recruiting agency: "Tech recruiting for the AI era".
 - Colors and radii come from the Tailwind theme in `src/app/globals.css`, which mirrors `design/tokens.json`. Change both together.
 - Booking link (Calendly): `bookingUrl` in `src/lib/site.ts`. Every booking button and card link uses it.
 - Client logos: files in `public/img/clients/`, list in `src/content/clients.ts`. Gray in the carousel, original color on hover.
+- Blog: `/blog` and `/es/blog`. One file per post in `src/content/blog/`, with both languages, listed in `index.ts` (newest first).
 - Images are served as they are (`images.unoptimized`), so their background stays exactly `bg`.
 - Supabase clients: `src/lib/supabase/server.ts` and `client.ts`. No page uses them yet. Row Level Security on every table.
 - Preview: `npm run dev`. Before pushing: `npm run lint && npm run typecheck && npm run build`.

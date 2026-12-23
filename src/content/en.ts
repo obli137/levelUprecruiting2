@@ -15,6 +15,7 @@ export const en: HomeContent = {
     pricing: "Pricing",
     about: "About",
     more: "More services",
+    blog: "Blog",
   },
   hero: {
     eyebrow: "Tech recruiting for the AI era",
@@ -120,6 +121,13 @@ export const en: HomeContent = {
   closing: {
     title: "Your next senior engineer is already in our network.",
     text: "Tell us the role. You pay when they start.",
+  },
+  blog: {
+    eyebrow: "Blog",
+    title: "Notes on hiring engineers in the AI era.",
+    lead: "Practical guides for the people who hire: how to define a role, what to evaluate and when to open a search.",
+    readCta: "Read article →",
+    backCta: "← All articles",
   },
   footer: { tagline: "Tech recruiting for the AI era" },
 };

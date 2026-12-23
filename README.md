@@ -27,6 +27,7 @@ src/app/(en)/          English home, at /
 src/app/(es)/es/       Spanish home, at /es
 src/app/globals.css    design tokens as Tailwind theme (mirrors design/tokens.json)
 src/content/           all page copy: en.ts and es.ts, same shape (types.ts)
+src/content/blog/      blog posts, one file per post with both languages
 src/components/        page sections and shared UI
 src/lib/site.ts        site URL and booking link
 src/lib/supabase/      Supabase clients for the browser and the server

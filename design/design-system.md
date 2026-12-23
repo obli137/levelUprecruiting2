@@ -44,7 +44,7 @@ Un fondo claro y continuo (`bg`), con bandas `bg-alt` para dar ritmo y una sola 
 - Contenedor `container` (1200px) centrado con gutter `space-8`. FAQ en `container-narrow` (880px).
 - Secciones principales con `space-24` arriba y abajo; secundarias y hero con `space-18`.
 - Grillas que se acomodan solas: roles con `repeat(auto-fit, minmax(240px, 1fr))`, pasos y servicios con filas flex que pasan a una columna en el celular.
-- Bajo 900px se oculta el menú del header; quedan logo, selector de idioma y botón.
+- Bajo 1040px se oculta el menú del header; quedan logo, selector de idioma y botón.
 
 ## Forma
 

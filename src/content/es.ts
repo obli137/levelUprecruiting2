@@ -15,6 +15,7 @@ export const es: HomeContent = {
     pricing: "Precios",
     about: "Nosotros",
     more: "Más servicios",
+    blog: "Blog",
   },
   hero: {
     eyebrow: "Reclutamiento tech para la era de la IA",
@@ -132,6 +133,13 @@ export const es: HomeContent = {
   closing: {
     title: "Tu próximo ingeniero senior ya está en nuestra red.",
     text: "Contanos el rol. Pagás cuando empieza.",
+  },
+  blog: {
+    eyebrow: "Blog",
+    title: "Notas sobre contratar ingenieros en la era de la IA.",
+    lead: "Guías prácticas para quienes contratan: cómo definir un rol, qué evaluar y cuándo abrir una búsqueda.",
+    readCta: "Leer artículo →",
+    backCta: "← Todos los artículos",
   },
   footer: { tagline: "Reclutamiento tech para la era de la IA" },
 };
