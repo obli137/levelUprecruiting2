@@ -56,6 +56,15 @@ The clients exist but no page uses them yet, so the site builds and runs without
 
 Turn on Row Level Security on every table: the publishable key is public. When you add login, also add a `src/proxy.ts` that refreshes the session, following the [Supabase guide for Next.js](https://supabase.com/docs/guides/auth/server-side/nextjs).
 
+## Site chat
+
+The floating chat answers with Claude, through `/api/chat`. It needs `ANTHROPIC_API_KEY` (see `.env.example`) when the site is built and when it runs; without it, the button is hidden.
+
+Before launch, because the endpoint is public and every answer costs money:
+
+- Set a monthly spend limit for the key's workspace in the [Claude Console](https://platform.claude.com).
+- Add a rate limit rule for `/api/chat` in the Vercel firewall. The route only limits message size and accepts requests from the site itself.
+
 ## Pending content
 
 Search for `[` in `src/content/` to find placeholders that still need real data:

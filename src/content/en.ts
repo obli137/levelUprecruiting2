@@ -189,5 +189,18 @@ export const en: HomeContent = {
     readCta: "Read article →",
     backCta: "← All articles",
   },
+  chat: {
+    open: "Ask a question",
+    close: "Close chat",
+    title: "Ask levelUp",
+    note: "AI assistant. It can make mistakes; confirm the details on a call.",
+    greeting: "Hi, I'm levelUp's AI assistant. Ask me about our hiring process, pricing or guarantee.",
+    questions: ["How does pricing work?", "How fast do we see candidates?", "What roles do you fill?"],
+    inputLabel: "Your question",
+    placeholder: "Write your question",
+    send: "Send",
+    typing: "Writing an answer",
+    error: "I can't answer right now. Try again, or book a call and ask Mariano directly.",
+  },
   footer: { tagline: "Tech recruiting for the AI era" },
 };

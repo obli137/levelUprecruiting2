@@ -74,5 +74,18 @@ export type HomeContent = {
     readCta: string;
     backCta: string;
   };
+  chat: {
+    open: string;
+    close: string;
+    title: string;
+    note: string;
+    greeting: string;
+    questions: string[];
+    inputLabel: string;
+    placeholder: string;
+    send: string;
+    typing: string;
+    error: string;
+  };
   footer: { tagline: string };
 };

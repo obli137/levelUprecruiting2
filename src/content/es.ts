@@ -201,5 +201,19 @@ export const es: HomeContent = {
     readCta: "Leer artículo →",
     backCta: "← Todos los artículos",
   },
+  chat: {
+    open: "Hacé una pregunta",
+    close: "Cerrar chat",
+    title: "Preguntale a levelUp",
+    note: "Asistente de IA. Puede equivocarse; confirmá los detalles en una llamada.",
+    greeting:
+      "Hola, soy el asistente de IA de levelUp. Preguntame sobre el proceso, los precios o la garantía.",
+    questions: ["¿Cómo funciona el precio?", "¿En cuánto tiempo vemos candidatos?", "¿Qué roles cubren?"],
+    inputLabel: "Tu pregunta",
+    placeholder: "Escribí tu pregunta",
+    send: "Enviar",
+    typing: "Escribiendo una respuesta",
+    error: "Ahora no puedo responder. Probá de nuevo o agendá una llamada y preguntale directo a Mariano.",
+  },
   footer: { tagline: "Reclutamiento tech para la era de la IA" },
 };
