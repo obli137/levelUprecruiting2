@@ -1,4 +1,5 @@
 import type { HomeContent } from "./types";
+import { atsUrl } from "@/lib/site";
 
 export const en: HomeContent = {
   locale: "en",
@@ -93,7 +94,11 @@ export const en: HomeContent = {
     items: [
       { title: "AI for HR teams", text: "Consulting to bring AI into your recruiting process." },
       { title: "levelUp HR Academy", text: "Training for recruiters and HR leaders." },
-      { title: "Free ATS", text: "The applicant tracking system we use, open to your team." },
+      {
+        title: "Free ATS",
+        text: "The applicant tracking system we use, open to your team.",
+        link: { label: "Go to the ATS →", href: atsUrl },
+      },
     ],
   },
   faq: {

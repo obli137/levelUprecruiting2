@@ -41,7 +41,7 @@ export type HomeContent = {
     cta: string;
     pageCta: string;
   };
-  more: { eyebrow: string; title: string; items: Item[] };
+  more: { eyebrow: string; title: string; items: (Item & { link?: { label: string; href: string } })[] };
   faq: { eyebrow: string; title: string; items: { question: string; answer: string }[] };
   closing: { title: string; text: string };
   aboutPage: {

@@ -1,4 +1,5 @@
 import type { HomeContent } from "./types";
+import { atsUrl } from "@/lib/site";
 
 export const es: HomeContent = {
   locale: "es",
@@ -105,6 +106,7 @@ export const es: HomeContent = {
       {
         title: "ATS gratis",
         text: "El sistema de seguimiento de candidatos que usamos, abierto para tu equipo.",
+        link: { label: "Ir al ATS →", href: atsUrl },
       },
     ],
   },

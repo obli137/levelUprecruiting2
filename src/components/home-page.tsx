@@ -190,6 +190,11 @@ function MoreServices({ more }: Pick<HomeContent, "more">) {
             >
               <h3 className="mb-1.5 text-[17px] font-semibold">{item.title}</h3>
               <p className="text-[15px] text-muted">{item.text}</p>
+              {item.link && (
+                <CardLink href={item.link.href} className="mt-3 inline-block text-[15px]">
+                  {item.link.label}
+                </CardLink>
+              )}
             </div>
           ))}
         </div>
