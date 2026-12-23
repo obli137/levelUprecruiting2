@@ -5,6 +5,7 @@ import es from "./es.md";
 export const forwardDeployedEngineer: Post = {
   date: "2026-07-21",
   cover: "/img/blog/forward-deployed-engineer.svg",
+  topics: ["roles"],
   en: {
     slug: "what-is-a-forward-deployed-engineer",
     title: "What is a Forward Deployed Engineer",

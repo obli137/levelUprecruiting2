@@ -5,6 +5,7 @@ import es from "./es.md";
 export const recruitingWithBots: Post = {
   date: "2026-10-22",
   cover: "/img/blog/recruiting-with-bots.svg",
+  topics: ["ai"],
   en: {
     slug: "recruiting-with-bots",
     title: "Recruiting with bots: from intake to feedback",

@@ -5,6 +5,7 @@ import es from "./es.md";
 export const choosingAnAts: Post = {
   date: "2026-05-05",
   cover: "/img/blog/choosing-an-ats.svg",
+  topics: ["process"],
   en: {
     slug: "how-to-choose-an-ats",
     title: "How to choose an ATS",

@@ -5,6 +5,7 @@ import es from "./es.md";
 export const timeToHire: Post = {
   date: "2026-06-24",
   cover: "/img/blog/time-to-hire.svg",
+  topics: ["process"],
   en: {
     slug: "the-false-problem-of-time-to-hire",
     title: "The false problem of Time-to-Hire",

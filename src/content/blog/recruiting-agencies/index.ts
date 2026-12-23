@@ -5,6 +5,7 @@ import es from "./es.md";
 export const recruitingAgencies: Post = {
   date: "2026-12-10",
   cover: "/img/blog/recruiting-agencies.svg",
+  topics: ["roles"],
   en: {
     slug: "when-to-hire-a-recruiting-agency",
     title: "Recruiting agencies: when to hire one",

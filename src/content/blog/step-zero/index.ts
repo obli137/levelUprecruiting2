@@ -5,6 +5,7 @@ import es from "./es.md";
 export const stepZero: Post = {
   date: "2026-04-16",
   cover: "/img/blog/step-zero.svg",
+  topics: ["ai", "process"],
   en: {
     slug: "ai-in-recruiting-step-0",
     title: "AI in recruiting: step 0",

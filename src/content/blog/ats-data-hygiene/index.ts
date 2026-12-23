@@ -5,6 +5,7 @@ import es from "./es.md";
 export const atsDataHygiene: Post = {
   date: "2026-06-04",
   cover: "/img/blog/ats-data-hygiene.svg",
+  topics: ["process"],
   en: {
     slug: "ats-data-hygiene",
     title: "Data hygiene in the ATS",

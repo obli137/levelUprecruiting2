@@ -5,6 +5,7 @@ import es from "./es.md";
 export const jev: Post = {
   date: "2026-09-21",
   cover: "/img/blog/jev.svg",
+  topics: ["ai"],
   en: {
     slug: "jev-ai-model-in-recruiting",
     title: "Jev: the new AI model. Where it will change recruiting and where it won't",

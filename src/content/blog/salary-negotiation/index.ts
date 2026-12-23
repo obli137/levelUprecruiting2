@@ -5,6 +5,7 @@ import es from "./es.md";
 export const salaryNegotiation: Post = {
   date: "2026-04-27",
   cover: "/img/blog/salary-negotiation.svg",
+  topics: ["interviews"],
   en: {
     slug: "negotiation-in-recruiting",
     title: "Negotiation in recruiting: arbitrating, anchoring and holding the tension",

@@ -1,3 +1,5 @@
+import type { Topic } from "./blog/types";
+
 export type Locale = "en" | "es";
 
 type Item = { title: string; text: string };
@@ -45,6 +47,9 @@ export type HomeContent = {
     eyebrow: string;
     title: string;
     lead: string;
+    filterLabel: string;
+    allTopics: string;
+    topics: Record<Topic, string>;
     readCta: string;
     backCta: string;
   };

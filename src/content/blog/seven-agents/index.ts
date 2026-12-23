@@ -5,6 +5,7 @@ import es from "./es.md";
 export const sevenAgents: Post = {
   date: "2026-07-08",
   cover: "/img/blog/seven-agents.svg",
+  topics: ["ai"],
   en: {
     slug: "7-agents-for-recruiting",
     title: "7 agents for recruiting",

@@ -5,6 +5,7 @@ import es from "./es.md";
 export const aiFluency: Post = {
   date: "2026-04-20",
   cover: "/img/blog/ai-fluency.svg",
+  topics: ["ai"],
   en: {
     slug: "ai-fluency-in-recruiting",
     title: "AI Fluency in recruiting",

@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import Markdown, { type Components } from "react-markdown";
 import { posts } from "@/content/blog";
-import type { Post } from "@/content/blog/types";
+import { topics, type Post, type Topic } from "@/content/blog/types";
 import type { HomeContent, Locale } from "@/content/types";
 import { blogPath, formatDate, postPath } from "@/lib/blog";
 import { bookingUrl } from "@/lib/site";
@@ -31,12 +31,13 @@ export function BlogIndex({ content }: { content: HomeContent }) {
   const { blog, locale } = content;
   return (
     <BlogShell content={content} languagePaths={{ en: blogPath("en"), es: blogPath("es") }}>
-      <section className="pt-18 pb-24">
+      <section className="group/blog pt-18 pb-24">
         <Container>
           <Eyebrow>{blog.eyebrow}</Eyebrow>
           <h1 className={`mb-4 max-w-[760px] ${titleStyle}`}>{blog.title}</h1>
           <p className="max-w-[600px] text-[19px] text-muted">{blog.lead}</p>
-          <ul className="mt-12 grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-5">
+          <TopicFilter blog={blog} />
+          <ul className="mt-8 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-5">
             {posts.map((post, index) => (
               <PostCard
                 key={post.en.slug}
@@ -53,6 +54,52 @@ export function BlogIndex({ content }: { content: HomeContent }) {
   );
 }
 
+/**
+ * Radio buttons that filter the list with CSS alone, so the page needs no
+ * client JavaScript. Each class hides a card when that topic is selected; a
+ * card gets the classes of the topics it does not have.
+ */
+const hiddenWhen: Record<Topic, string> = {
+  ai: "group-has-[[value=ai]:checked]/blog:hidden",
+  process: "group-has-[[value=process]:checked]/blog:hidden",
+  interviews: "group-has-[[value=interviews]:checked]/blog:hidden",
+  roles: "group-has-[[value=roles]:checked]/blog:hidden",
+};
+
+function TopicFilter({ blog }: { blog: HomeContent["blog"] }) {
+  const options = [
+    { value: "all", label: blog.allTopics, count: posts.length },
+    ...topics.map((topic) => ({
+      value: topic,
+      label: blog.topics[topic],
+      count: posts.filter((post) => post.topics.includes(topic)).length,
+    })),
+  ];
+  return (
+    <fieldset className="mt-10">
+      <legend className="sr-only">{blog.filterLabel}</legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map(({ value, label, count }) => (
+          <label
+            key={value}
+            className="relative inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-line bg-surface px-4 text-[15px] font-medium text-text hover:border-lavender has-checked:border-violet has-checked:bg-violet has-checked:text-on-violet has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-teal"
+          >
+            <input
+              type="radio"
+              name="topic"
+              value={value}
+              defaultChecked={value === "all"}
+              className="peer sr-only"
+            />
+            {label}
+            <span className="text-[13px] text-subtle peer-checked:text-on-violet-muted">{count}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
 function PostCard({ post, locale, cta, eagerCover }: {
   post: Post;
   locale: Locale;
@@ -60,8 +107,11 @@ function PostCard({ post, locale, cta, eagerCover }: {
   eagerCover: boolean;
 }) {
   const { slug, title, excerpt } = post[locale];
+  const hidden = topics.filter((topic) => !post.topics.includes(topic)).map((topic) => hiddenWhen[topic]);
   return (
-    <li className="group relative flex flex-col overflow-hidden rounded-card border border-line bg-surface hover:border-lavender">
+    <li
+      className={`group relative flex flex-col overflow-hidden rounded-card border border-line bg-surface hover:border-lavender ${hidden.join(" ")}`}
+    >
       <PostCover src={post.cover} eager={eagerCover} className="border-b border-line" />
       <div className="flex grow flex-col p-7">
         <PostDate date={post.date} locale={locale} />

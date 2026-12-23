@@ -5,6 +5,7 @@ import es from "./es.md";
 export const aiInterviewers: Post = {
   date: "2026-08-21",
   cover: "/img/blog/ai-interviewers.svg",
+  topics: ["ai", "interviews"],
   en: {
     slug: "ai-interviewers",
     title: "AI interviewers: 10 tips for adding them without losing the candidate",

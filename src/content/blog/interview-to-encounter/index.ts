@@ -5,6 +5,7 @@ import es from "./es.md";
 export const interviewToEncounter: Post = {
   date: "2026-05-20",
   cover: "/img/blog/interview-to-encounter.svg",
+  topics: ["interviews"],
   en: {
     slug: "from-interview-to-encounter",
     title: "From interview to encounter",

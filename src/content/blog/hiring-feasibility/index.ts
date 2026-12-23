@@ -5,6 +5,7 @@ import es from "./es.md";
 export const hiringFeasibility: Post = {
   date: "2026-04-23",
   cover: "/img/blog/hiring-feasibility.svg",
+  topics: ["roles", "process"],
   en: {
     slug: "hiring-feasibility",
     title: "On hiring feasibility in recruiting",
