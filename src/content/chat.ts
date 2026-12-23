@@ -1,6 +1,6 @@
 /**
  * What the chat knows beyond the site copy, in Mariano's words (Spanish only: the chat
- * answers in the visitor's language). To teach it something new, add a question here.
+ * answers in the visitor's language). For the chat alone: never show these on a page. To teach it something new, add a question here.
  */
 export const chatAnswers: { question: string; answer: string }[] = [
   {
