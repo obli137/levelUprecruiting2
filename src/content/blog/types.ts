@@ -1,15 +1,17 @@
 import type { Locale } from "../types";
 
-/** A plain string is a paragraph. */
-export type Block = string | { heading: string } | { list: string[] };
-
 export type PostText = {
   /** URL segment, in the language of the post. Do not change it once published. */
   slug: string;
   title: string;
   excerpt: string;
-  body: Block[];
+  /** Markdown, without the title. Sections start at `##`. */
+  body: string;
 };
 
 /** Every post needs both languages, so a missing translation fails the build. */
-export type Post = { date: `${number}-${number}-${number}` } & Record<Locale, PostText>;
+export type Post = {
+  date: `${number}-${number}-${number}`;
+  /** Flat illustration, 1200×630, on the `bg` color. Decorative, so it has no alt text. */
+  cover: `/img/blog/${string}`;
+} & Record<Locale, PostText>;

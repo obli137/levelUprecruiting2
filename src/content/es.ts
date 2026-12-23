@@ -79,7 +79,7 @@ export const es: HomeContent = {
     items: [
       { value: "$0", text: "para empezar una búsqueda" },
       { value: "1", text: "único pago, cuando la persona empieza" },
-      { value: "90 días", text: "de garantía: si renuncia, reemplazo gratis" },
+      { value: "90", text: "días de garantía: si renuncia, reemplazo gratis" },
     ],
   },
   about: {
@@ -137,8 +137,8 @@ export const es: HomeContent = {
   },
   blog: {
     eyebrow: "Blog",
-    title: "Notas sobre contratar ingenieros en la era de la IA.",
-    lead: "Guías prácticas para quienes contratan: cómo definir un rol, qué evaluar y cuándo abrir una búsqueda.",
+    title: "Bitácora del Reclutador.",
+    lead: "Artículos de Mariano sobre contratación, procesos de selección e IA en reclutamiento. Publicados primero en su newsletter de LinkedIn.",
     readCta: "Leer artículo →",
     backCta: "← Todos los artículos",
   },

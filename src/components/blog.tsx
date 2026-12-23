@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import Markdown, { type Components } from "react-markdown";
 import { posts } from "@/content/blog";
-import type { Block, Post } from "@/content/blog/types";
+import type { Post } from "@/content/blog/types";
 import type { HomeContent, Locale } from "@/content/types";
 import { blogPath, formatDate, postPath } from "@/lib/blog";
 import { bookingUrl } from "@/lib/site";
@@ -35,8 +37,14 @@ export function BlogIndex({ content }: { content: HomeContent }) {
           <h1 className={`mb-4 max-w-[760px] ${titleStyle}`}>{blog.title}</h1>
           <p className="max-w-[600px] text-[19px] text-muted">{blog.lead}</p>
           <ul className="mt-12 grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-5">
-            {posts.map((post) => (
-              <PostCard key={post.en.slug} post={post} locale={locale} cta={blog.readCta} />
+            {posts.map((post, index) => (
+              <PostCard
+                key={post.en.slug}
+                post={post}
+                locale={locale}
+                cta={blog.readCta}
+                eagerCover={index < 3}
+              />
             ))}
           </ul>
         </Container>
@@ -45,21 +53,29 @@ export function BlogIndex({ content }: { content: HomeContent }) {
   );
 }
 
-function PostCard({ post, locale, cta }: { post: Post; locale: Locale; cta: string }) {
+function PostCard({ post, locale, cta, eagerCover }: {
+  post: Post;
+  locale: Locale;
+  cta: string;
+  eagerCover: boolean;
+}) {
   const { slug, title, excerpt } = post[locale];
   return (
-    <li className="group relative flex flex-col rounded-card border border-line bg-surface p-7 hover:border-lavender">
-      <PostDate date={post.date} locale={locale} />
-      <h2 className="mt-3 mb-2 font-display text-[22px] leading-[1.25] font-bold">
-        {/* The link covers the whole card. */}
-        <Link href={postPath(locale, slug)} className="after:absolute after:inset-0 after:rounded-card">
-          {title}
-        </Link>
-      </h2>
-      <p className="mb-[18px] text-[15px] text-muted">{excerpt}</p>
-      <span aria-hidden className="mt-auto text-[15px] font-semibold text-teal group-hover:text-violet">
-        {cta}
-      </span>
+    <li className="group relative flex flex-col overflow-hidden rounded-card border border-line bg-surface hover:border-lavender">
+      <PostCover src={post.cover} eager={eagerCover} className="border-b border-line" />
+      <div className="flex grow flex-col p-7">
+        <PostDate date={post.date} locale={locale} />
+        <h2 className="mt-3 mb-2 font-display text-[22px] leading-[1.25] font-bold">
+          {/* The link covers the whole card. */}
+          <Link href={postPath(locale, slug)} className="after:absolute after:inset-0 after:rounded-card">
+            {title}
+          </Link>
+        </h2>
+        <p className="mb-[18px] text-[15px] text-muted">{excerpt}</p>
+        <span aria-hidden className="mt-auto text-[15px] font-semibold text-teal group-hover:text-violet">
+          {cta}
+        </span>
+      </div>
     </li>
   );
 }
@@ -83,10 +99,9 @@ export function BlogPost({ content, post }: { content: HomeContent; post: Post }
           <h1 className={`mt-4 mb-5 ${titleStyle}`}>{title}</h1>
           <p className="mb-5 max-w-[680px] text-[19px] text-muted">{excerpt}</p>
           <PostDate date={post.date} locale={locale} />
-          <div className="mt-9 max-w-[680px] border-t border-line pt-9 text-[17px] leading-[1.7] text-text">
-            {body.map((block, index) => (
-              <PostBlock key={index} block={block} />
-            ))}
+          <PostCover src={post.cover} eager className="mt-8 rounded-card border border-line" />
+          <div className="mt-9 max-w-[680px] text-[17px] leading-[1.7] text-text">
+            <Markdown components={markdownStyles}>{body}</Markdown>
           </div>
         </Container>
       </article>
@@ -103,23 +118,51 @@ export function BlogPost({ content, post }: { content: HomeContent; post: Post }
   );
 }
 
-function PostBlock({ block }: { block: Block }) {
-  if (typeof block === "string") return <p className="mb-5">{block}</p>;
-  if ("heading" in block) {
-    return (
-      <h2 className="mt-10 mb-3 font-display text-[25px] leading-[1.25] font-semibold tracking-[-0.5px] text-ink">
-        {block.heading}
-      </h2>
-    );
-  }
+function PostCover({ src, eager, className }: { src: string; eager: boolean; className: string }) {
   return (
-    <ul className="mb-5 list-disc space-y-2 pl-5 marker:text-teal">
-      {block.list.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
+    <Image
+      src={src}
+      alt=""
+      width={1200}
+      height={630}
+      loading={eager ? "eager" : "lazy"}
+      className={`h-auto w-full ${className}`}
+    />
   );
 }
+
+const headingStyle = "font-display text-ink first:mt-0";
+
+const markdownStyles: Components = {
+  h2: ({ children }) => (
+    <h2 className={`mt-11 mb-3 text-[25px] leading-[1.25] font-semibold tracking-[-0.5px] ${headingStyle}`}>
+      {children}
+    </h2>
+  ),
+  h3: ({ children }) => (
+    <h3 className={`mt-8 mb-2 text-[20px] leading-[1.3] font-semibold ${headingStyle}`}>{children}</h3>
+  ),
+  p: ({ children }) => <p className="mb-5">{children}</p>,
+  ul: ({ children }) => (
+    <ul className="mb-5 list-disc space-y-2 pl-5 marker:text-teal">{children}</ul>
+  ),
+  ol: ({ children }) => (
+    <ol className="mb-5 list-decimal space-y-2 pl-6 marker:font-medium marker:text-brass">
+      {children}
+    </ol>
+  ),
+  strong: ({ children }) => <strong className="font-semibold text-ink">{children}</strong>,
+  a: ({ href, children }) => (
+    <a href={href} className="break-words text-teal underline underline-offset-2 hover:text-violet">
+      {children}
+    </a>
+  ),
+  blockquote: ({ children }) => (
+    <blockquote className="mb-5 border-l-2 border-lavender pl-5 text-muted [&>p:last-child]:mb-0">
+      {children}
+    </blockquote>
+  ),
+};
 
 function PostDate({ date, locale }: { date: string; locale: Locale }) {
   return (

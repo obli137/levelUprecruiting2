@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
+      // Blog posts are imported as strings.
+      "*.md": { type: "raw" },
     },
   },
 };

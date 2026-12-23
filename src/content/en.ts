@@ -73,7 +73,7 @@ export const en: HomeContent = {
     items: [
       { value: "$0", text: "to start a search" },
       { value: "1", text: "fee, only when your hire starts" },
-      { value: "90 days", text: "of guarantee: if they resign, we replace them for free" },
+      { value: "90", text: "day guarantee: if they resign, we replace them for free" },
     ],
   },
   about: {
@@ -125,8 +125,8 @@ export const en: HomeContent = {
   },
   blog: {
     eyebrow: "Blog",
-    title: "Notes on hiring engineers in the AI era.",
-    lead: "Practical guides for the people who hire: how to define a role, what to evaluate and when to open a search.",
+    title: "The Recruiter's Logbook.",
+    lead: "Articles by Mariano on hiring, selection processes and AI in recruiting. First published in Spanish in his LinkedIn newsletter.",
     readCta: "Read article →",
     backCta: "← All articles",
   },
