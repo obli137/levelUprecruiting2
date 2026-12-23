@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import type { BetaMessageStream } from "@anthropic-ai/sdk/lib/BetaMessageStream";
+import type { MessageStream } from "@anthropic-ai/sdk/lib/MessageStream";
 import { en } from "@/content/en";
 import { es } from "@/content/es";
 import { chatInstructions, maxMessages, maxQuestionLength, type ChatRequest } from "@/lib/chat";
@@ -32,7 +32,7 @@ function isSameSite(request: Request) {
   return origin !== null && URL.canParse(origin) && new URL(origin).host === request.headers.get("host");
 }
 
-async function* textOf(stream: BetaMessageStream): AsyncGenerator<string, void> {
+async function* textOf(stream: MessageStream): AsyncGenerator<string, void> {
   for await (const event of stream) {
     if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
       yield event.delta.text;
@@ -49,18 +49,15 @@ export async function POST(request: Request) {
   const chat = parseRequest(await request.json().catch(() => null));
   if (!chat) return new Response(null, { status: 400 });
 
-  const stream = new Anthropic().beta.messages.stream(
+  const stream = new Anthropic().messages.stream(
     {
-      model: "claude-opus-5-6",
+      model: "claude-haiku-5-5",
       max_tokens: 2000,
-      output_config: { effort: "low" },
+      output_config: { effort: "medium" },
       system: [
         { type: "text", text: instructions[chat.locale], cache_control: { type: "ephemeral" } },
       ],
       messages: chat.messages,
-      // If a safety classifier declines a question, another model answers it.
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
     },
     { signal: request.signal },
   );
