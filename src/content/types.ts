@@ -39,10 +39,31 @@ export type HomeContent = {
     title: string;
     paragraphs: string[];
     cta: string;
+    pageCta: string;
   };
   more: { eyebrow: string; title: string; items: Item[] };
   faq: { eyebrow: string; title: string; items: { question: string; answer: string }[] };
   closing: { title: string; text: string };
+  aboutPage: {
+    metaTitle: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    photoCaption: string;
+    founder: {
+      eyebrow: string;
+      name: string;
+      role: string;
+      paragraphs: string[];
+      points: string[];
+    };
+    team: {
+      title: string;
+      text: string;
+      members: { name: string; role: string; text: string; image: string }[];
+    };
+    closing: { title: string; text: string };
+  };
   blog: {
     eyebrow: string;
     title: string;

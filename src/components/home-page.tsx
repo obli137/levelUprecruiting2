@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { HomeContent } from "@/content/types";
+import { aboutPath } from "@/lib/blog";
 import { bookingUrl } from "@/lib/site";
 import { ClientLogos } from "./client-logos";
 import { SiteFooter } from "./site-footer";
@@ -16,7 +17,7 @@ export function HomePage({ content }: { content: HomeContent }) {
         <Roles roles={content.roles} />
         <HowItWorks how={content.how} />
         <Pricing pricing={content.pricing} />
-        <About about={content.about} />
+        <About about={content.about} pageHref={aboutPath(content.locale)} />
         <MoreServices more={content.more} />
         <Faq faq={content.faq} />
         <Closing content={content} />
@@ -144,7 +145,7 @@ function Pricing({ pricing }: Pick<HomeContent, "pricing">) {
   );
 }
 
-function About({ about }: Pick<HomeContent, "about">) {
+function About({ about, pageHref }: Pick<HomeContent, "about"> & { pageHref: string }) {
   return (
     <section id="about" className="py-24">
       <Container className="flex flex-wrap items-center gap-14">
@@ -163,7 +164,10 @@ function About({ about }: Pick<HomeContent, "about">) {
               {paragraph}
             </p>
           ))}
-          <CardLink href={bookingUrl}>{about.cta}</CardLink>
+          <div className="flex flex-wrap gap-x-7 gap-y-3">
+            <CardLink href={bookingUrl}>{about.cta}</CardLink>
+            <CardLink href={pageHref}>{about.pageCta}</CardLink>
+          </div>
         </div>
       </Container>
     </section>

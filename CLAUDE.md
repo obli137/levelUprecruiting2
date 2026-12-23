@@ -11,6 +11,7 @@ Web app for levelUp, a tech recruiting agency: "Tech recruiting for the AI era".
 - Booking link (Calendly): `bookingUrl` in `src/lib/site.ts`. Every booking button and card link uses it.
 - Client logos: files in `public/img/clients/`, list in `src/content/clients.ts`. Gray in the carousel, original color on hover.
 - Blog: `/blog` and `/es/blog`. One folder per post in `src/content/blog/`: `index.ts` (date, topics, slugs, titles, excerpts, cover) plus the text in `es.md` and `en.md`; listed in `src/content/blog/index.ts` (newest first). The posts are Mariano's LinkedIn newsletter "Bitácora del Reclutador": the Spanish text is his, so do not rewrite it. Skip editions that only announce an event, a course or a product. Covers are flat SVGs in `public/img/blog/`, 1200×630. The topic filter works with CSS only; topics are defined in `types.ts` and named in `en.ts`/`es.ts`.
+- About page: `/about` and `/es/about` (`aboutPage` in the content files), copied from Mariano's earlier site at his request. Team photos in `public/img/team/`.
 - Images are served as they are (`images.unoptimized`), so their background stays exactly `bg`.
 - Supabase clients: `src/lib/supabase/server.ts` and `client.ts`. No page uses them yet. Row Level Security on every table.
 - Preview: `npm run dev`. Before pushing: `npm run lint && npm run typecheck && npm run build`.
@@ -31,8 +32,9 @@ Read `design/design-system.md` and `design/tokens.json` before changing anything
 
 - English first; Spanish uses voseo ("Pagás cuando empieza", "Agendá una llamada").
 - Hook: "Pay when they start." Never publish percentages.
-- "Recruiter-led, AI-powered." No geographic anchoring (no "LatAm → US", no time-zone pitch).
+- "Recruiter-led, AI-powered." No geographic anchoring (no "LatAm → US", no time-zone pitch). Exception: the About page, whose text Mariano asked to copy as it was.
 - Guarantee: 90 days from the start date; if the hire resigns, free replacement. It covers resignation only, so do not word it more broadly.
+- First candidates presented in 3 to 5 business days.
 - Real numbers only: 15 years recruiting tech talent, 50,000 engineers in the network. Never invent metrics.
 - Unknown facts stay in brackets until Mariano confirms them.
 - No exclamation marks, no "best/world-class", no emoji. Buttons in sentence case; card links end with " →"; eyebrows uppercase with 1.5px tracking.
@@ -40,7 +42,6 @@ Read `design/design-system.md` and `design/tokens.json` before changing anything
 
 ## Pending
 
-- `[X days]` to first shortlist (both pages).
 - Name of the client with the X and check mark logo (`[Client name]` in `src/content/clients.ts`, used as alt text).
 - Flat vector version of the logo for favicon/header (current favicon is a crop of the 3D emblem).
 - Optional: regenerate step-search and step-vetting with less wear; step-hire reads more as a shield than a key/badge.

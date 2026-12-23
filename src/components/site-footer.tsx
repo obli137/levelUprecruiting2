@@ -1,7 +1,10 @@
 import Link from "next/link";
 import type { HomeContent } from "@/content/types";
-import { blogPath } from "@/lib/blog";
+import { aboutPath, blogPath } from "@/lib/blog";
 import { Container, Wordmark } from "./ui";
+
+const linkStyle =
+  "inline-flex min-h-11 items-center font-semibold text-on-violet hover:text-cyan";
 
 export function SiteFooter({ content }: { content: HomeContent }) {
   return (
@@ -9,10 +12,10 @@ export function SiteFooter({ content }: { content: HomeContent }) {
       <Container className="flex flex-wrap items-center gap-x-8 gap-y-4">
         <Wordmark onDark />
         <span>{content.footer.tagline}</span>
-        <Link
-          href={blogPath(content.locale)}
-          className="inline-flex min-h-11 items-center font-semibold text-on-violet hover:text-cyan"
-        >
+        <Link href={aboutPath(content.locale)} className={linkStyle}>
+          {content.nav.about}
+        </Link>
+        <Link href={blogPath(content.locale)} className={linkStyle}>
           {content.nav.blog}
         </Link>
         <span className="ml-auto">© 2026 levelUp · hrlevel-up.com</span>

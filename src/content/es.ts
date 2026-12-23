@@ -60,7 +60,7 @@ export const es: HomeContent = {
       },
       {
         title: "Evaluación",
-        text: "Entrevistas con reclutadores y evaluación técnica. Recibís una terna con el match skill por skill en [X días].",
+        text: "Entrevistas con reclutadores y evaluación técnica. Recibís una terna con el match skill por skill en 3 a 5 días hábiles.",
         image: "/img/step-vetting.webp",
         imageAlt: "Emblema de escudo con tilde",
       },
@@ -91,6 +91,7 @@ export const es: HomeContent = {
       "Usamos IA para buscar y evaluar más rápido. Cada terna la revisa un reclutador antes de llegarte.",
     ],
     cta: "Hablá con Mariano →",
+    pageCta: "Conocé al equipo →",
   },
   more: {
     eyebrow: "Más allá del reclutamiento",
@@ -122,7 +123,7 @@ export const es: HomeContent = {
       },
       {
         question: "¿En cuánto tiempo vemos candidatos?",
-        answer: "[Primera terna en X días — tus condiciones]",
+        answer: "Presentamos los primeros candidatos en 3 a 5 días hábiles.",
       },
       {
         question: "¿Qué pasa si la persona renuncia?",
@@ -134,6 +135,56 @@ export const es: HomeContent = {
   closing: {
     title: "Tu próximo ingeniero senior ya está en nuestra red.",
     text: "Contanos el rol. Pagás cuando empieza.",
+  },
+  aboutPage: {
+    metaTitle: "Nosotros",
+    eyebrow: "Nosotros",
+    title: "Hechos para contratar en Latinoamérica",
+    lead: "levelUp ayuda a empresas de Estados Unidos a armar hubs de ingeniería en la región. Antes de empezar la búsqueda, definimos qué país encaja con el rol y cuánto cuesta realmente el talento.",
+    photoCaption: "Congreso Argentino de RRHH",
+    founder: {
+      eyebrow: "Fundador",
+      name: "Mariano Obligado",
+      role: "Fundador de levelUp · LinkedIn Top Voice · Talent Acquisition",
+      paragraphs: [
+        "Mariano Obligado lleva quince años contratando equipos técnicos en Latinoamérica. Las empresas de Estados Unidos trabajan con él cuando abren un hub y necesitan una lectura del mercado: qué país tiene profundidad para el rol, qué seniority es realista y cuánto cuesta una buena contratación sumando salario, beneficios y el markup del contractor.",
+        "Es LinkedIn Top Voice en Talent Acquisition y speaker en el Congreso Argentino de RRHH. Quien calibra el rol se hace cargo de la búsqueda, incluidos el país, el nivel y el presupuesto.",
+      ],
+      points: [
+        "Qué país para qué rol, antes de empezar a contactar.",
+        "El costo real de la contratación: salario, beneficios y markup.",
+        "IA, datos, cloud y los ingenieros de producto que los rodean.",
+        "Contratación directa. Sin fee hasta que empiezan.",
+      ],
+    },
+    team: {
+      title: "El equipo",
+      text: "La búsqueda la llevan las personas de esta página. Trabajan el mercado latinoamericano todos los días.",
+      members: [
+        {
+          name: "Mercedes Guevara Lynch",
+          role: "Technical Recruiter",
+          text: "Encuentra a los ingenieros y tiene la primera conversación.",
+          image: "/img/team/mercedes.webp",
+        },
+        {
+          name: "Martin Narvaja",
+          role: "Recruiting Lead",
+          text: "Lleva la búsqueda con el hiring manager, del brief a la oferta.",
+          image: "/img/team/martin.webp",
+        },
+        {
+          name: "Maria Vivequin",
+          role: "Technical Recruiter",
+          text: "Evalúa para el trabajo que el equipo realmente necesita.",
+          image: "/img/team/maria.webp",
+        },
+      ],
+    },
+    closing: {
+      title: "¿Abrís un hub o buscás un solo rol?",
+      text: "Contanos el trabajo. Te recomendamos el país, el nivel y un rango de costo, y después te traemos personas que vale la pena entrevistar.",
+    },
   },
   blog: {
     eyebrow: "Blog",

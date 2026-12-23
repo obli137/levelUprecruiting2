@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { Post } from "@/content/blog/types";
 import type { HomeContent, Locale } from "@/content/types";
-import { blogPath, homePath, postPath } from "./blog";
+import { aboutPath, blogPath, homePath, postPath } from "./blog";
 import { siteUrl } from "./site";
 
 function pageMetadata(
@@ -24,6 +24,15 @@ export function homeMetadata({ locale, meta }: HomeContent): Metadata {
     { en: homePath("en"), es: homePath("es") },
     meta.title,
     meta.description,
+  );
+}
+
+export function aboutMetadata({ locale, aboutPage }: HomeContent): Metadata {
+  return pageMetadata(
+    locale,
+    { en: aboutPath("en"), es: aboutPath("es") },
+    `${aboutPage.metaTitle} — levelUp`,
+    aboutPage.lead,
   );
 }
 

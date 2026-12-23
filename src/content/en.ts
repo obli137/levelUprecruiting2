@@ -54,7 +54,7 @@ export const en: HomeContent = {
       },
       {
         title: "Vetting",
-        text: "Recruiter interviews and technical screening. You get a short list with a skill-by-skill match in [X days].",
+        text: "Recruiter interviews and technical screening. You get a short list with a skill-by-skill match in 3 to 5 business days.",
         image: "/img/step-vetting.webp",
         imageAlt: "Shield emblem with a checkmark",
       },
@@ -85,6 +85,7 @@ export const en: HomeContent = {
       "We use AI to search and screen faster. Every shortlist is still reviewed by a recruiter before it reaches you.",
     ],
     cta: "Talk to Mariano →",
+    pageCta: "Meet the team →",
   },
   more: {
     eyebrow: "Beyond hiring",
@@ -110,7 +111,7 @@ export const en: HomeContent = {
       },
       {
         question: "How fast do we see candidates?",
-        answer: "[First shortlist in X days — your terms]",
+        answer: "We present the first candidates in 3 to 5 business days.",
       },
       {
         question: "What if the person resigns?",
@@ -122,6 +123,56 @@ export const en: HomeContent = {
   closing: {
     title: "Your next senior engineer is already in our network.",
     text: "Tell us the role. You pay when they start.",
+  },
+  aboutPage: {
+    metaTitle: "About us",
+    eyebrow: "About us",
+    title: "Built to hire in Latin America",
+    lead: "levelUp helps US companies build engineering hubs in the region. Before the search starts, we decide which country fits the role and what the talent actually costs.",
+    photoCaption: "Argentine HR Congress",
+    founder: {
+      eyebrow: "Founder",
+      name: "Mariano Obligado",
+      role: "Founder of levelUp · LinkedIn Top Voice · Talent Acquisition",
+      paragraphs: [
+        "Mariano Obligado has spent fifteen years hiring technical teams in Latin America. US companies work with him when they are opening a hub and need a read on the market: which country has depth for the role, which seniority is realistic, and what a strong hire costs once salary, benefits, and contractor markup are included.",
+        "He is a LinkedIn Top Voice in Talent Acquisition and a speaker at the Argentine HR Congress. The person who calibrates the role owns the search, including the country, the level, and the budget.",
+      ],
+      points: [
+        "Which country for which role, before outreach starts.",
+        "The real cost of the hire: salary, benefits, and markup.",
+        "AI, data, cloud, and the product engineers around them.",
+        "Direct hire. No fee until they start.",
+      ],
+    },
+    team: {
+      title: "The team",
+      text: "The search is run by the people on this page. They work the Latin America market every day.",
+      members: [
+        {
+          name: "Mercedes Guevara Lynch",
+          role: "Technical Recruiter",
+          text: "Finds the engineers and holds the first conversation.",
+          image: "/img/team/mercedes.webp",
+        },
+        {
+          name: "Martin Narvaja",
+          role: "Recruiting Lead",
+          text: "Owns the search with the hiring manager, from the brief to the offer.",
+          image: "/img/team/martin.webp",
+        },
+        {
+          name: "Maria Vivequin",
+          role: "Technical Recruiter",
+          text: "Screens for the work the team actually needs done.",
+          image: "/img/team/maria.webp",
+        },
+      ],
+    },
+    closing: {
+      title: "Opening a hub, or one role?",
+      text: "Tell us the work. We’ll recommend the country, the level, and a cost range, then bring people worth interviewing.",
+    },
   },
   blog: {
     eyebrow: "Blog",

@@ -1,40 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import Markdown, { type Components } from "react-markdown";
 import { posts } from "@/content/blog";
 import { topics, type Post, type Topic } from "@/content/blog/types";
 import type { HomeContent, Locale } from "@/content/types";
 import { blogPath, formatDate, postPath } from "@/lib/blog";
-import { bookingUrl } from "@/lib/site";
-import { SiteFooter } from "./site-footer";
-import { SiteHeader } from "./site-header";
-import { ButtonLink, Container, Eyebrow, SectionTitle } from "./ui";
-
-const titleStyle = "font-display text-[clamp(34px,4.4vw,52px)] leading-[1.1] font-bold tracking-[-1.2px]";
-
-function BlogShell({ content, languagePaths, children }: {
-  content: HomeContent;
-  languagePaths: Record<Locale, string>;
-  children: ReactNode;
-}) {
-  return (
-    <>
-      <SiteHeader content={content} languagePaths={languagePaths} />
-      <main>{children}</main>
-      <SiteFooter content={content} />
-    </>
-  );
-}
+import { ClosingCard } from "./closing-card";
+import { PageShell } from "./page-shell";
+import { Container, Eyebrow, pageTitleStyle } from "./ui";
 
 export function BlogIndex({ content }: { content: HomeContent }) {
   const { blog, locale } = content;
   return (
-    <BlogShell content={content} languagePaths={{ en: blogPath("en"), es: blogPath("es") }}>
+    <PageShell content={content} languagePaths={{ en: blogPath("en"), es: blogPath("es") }}>
       <section className="group/blog pt-18 pb-24">
         <Container>
           <Eyebrow>{blog.eyebrow}</Eyebrow>
-          <h1 className={`mb-4 max-w-[760px] ${titleStyle}`}>{blog.title}</h1>
+          <h1 className={`mb-4 max-w-[760px] ${pageTitleStyle}`}>{blog.title}</h1>
           <p className="max-w-[600px] text-[19px] text-muted">{blog.lead}</p>
           <TopicFilter blog={blog} />
           <ul className="mt-8 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-5">
@@ -50,7 +32,7 @@ export function BlogIndex({ content }: { content: HomeContent }) {
           </ul>
         </Container>
       </section>
-    </BlogShell>
+    </PageShell>
   );
 }
 
@@ -134,7 +116,7 @@ export function BlogPost({ content, post }: { content: HomeContent; post: Post }
   const { blog, closing, locale } = content;
   const { title, excerpt, body } = post[locale];
   return (
-    <BlogShell
+    <PageShell
       content={content}
       languagePaths={{ en: postPath("en", post.en.slug), es: postPath("es", post.es.slug) }}
     >
@@ -146,7 +128,7 @@ export function BlogPost({ content, post }: { content: HomeContent; post: Post }
           >
             {blog.backCta}
           </Link>
-          <h1 className={`mt-4 mb-5 ${titleStyle}`}>{title}</h1>
+          <h1 className={`mt-4 mb-5 ${pageTitleStyle}`}>{title}</h1>
           <p className="mb-5 max-w-[680px] text-[19px] text-muted">{excerpt}</p>
           <PostDate date={post.date} locale={locale} />
           <PostCover src={post.cover} eager className="mt-8 rounded-card border border-line" />
@@ -155,16 +137,8 @@ export function BlogPost({ content, post }: { content: HomeContent; post: Post }
           </div>
         </Container>
       </article>
-      <section className="pb-24">
-        <Container narrow>
-          <div className="rounded-2xl border border-line bg-surface p-10 max-sm:p-7">
-            <SectionTitle>{closing.title}</SectionTitle>
-            <p className="mb-6 text-[17px] text-muted">{closing.text}</p>
-            <ButtonLink href={bookingUrl}>{content.bookCta}</ButtonLink>
-          </div>
-        </Container>
-      </section>
-    </BlogShell>
+      <ClosingCard closing={closing} cta={content.bookCta} />
+    </PageShell>
   );
 }
 

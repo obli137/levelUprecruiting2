@@ -12,6 +12,10 @@ export function Container({ narrow, className = "", children }: {
   );
 }
 
+/** For the h1 of the inner pages. */
+export const pageTitleStyle =
+  "font-display text-[clamp(34px,4.4vw,52px)] leading-[1.1] font-bold tracking-[-1.2px]";
+
 export function Eyebrow({ onViolet, children }: { onViolet?: boolean; children: ReactNode }) {
   return (
     <p

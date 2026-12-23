@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { HomeContent, Locale } from "@/content/types";
-import { blogPath, homePath } from "@/lib/blog";
+import { aboutPath, blogPath, homePath } from "@/lib/blog";
 import { bookingUrl } from "@/lib/site";
 import { ButtonLink, Container, Wordmark } from "./ui";
 
@@ -35,7 +35,7 @@ export function SiteHeader({
           <a href={`${home}#how`}>{nav.how}</a>
           <a href={`${home}#roles`}>{nav.roles}</a>
           <a href={`${home}#pricing`}>{nav.pricing}</a>
-          <a href={`${home}#about`}>{nav.about}</a>
+          <Link href={aboutPath(locale)}>{nav.about}</Link>
           <a href={`${home}#more`}>{nav.more}</a>
           <Link href={blogPath(locale)}>{nav.blog}</Link>
         </nav>

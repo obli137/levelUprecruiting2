@@ -2,6 +2,7 @@ import { posts } from "@/content/blog";
 import type { Locale } from "@/content/types";
 
 export const homePath = (locale: Locale) => (locale === "en" ? "/" : "/es");
+export const aboutPath = (locale: Locale) => (locale === "en" ? "/about" : "/es/about");
 export const blogPath = (locale: Locale) => (locale === "en" ? "/blog" : "/es/blog");
 export const postPath = (locale: Locale, slug: string) => `${blogPath(locale)}/${slug}`;
 
