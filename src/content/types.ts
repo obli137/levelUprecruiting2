@@ -32,7 +32,7 @@ export type HomeContent = {
     items: { value: string; text: string }[];
   };
   about: {
-    photoPlaceholder: string;
+    photoAlt: string;
     eyebrow: string;
     title: string;
     paragraphs: string[];

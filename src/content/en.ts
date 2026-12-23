@@ -77,7 +77,7 @@ export const en: HomeContent = {
     ],
   },
   about: {
-    photoPlaceholder: "Founder photo",
+    photoAlt: "Mariano Obligado on stage, giving a talk about AI",
     eyebrow: "About",
     title: "A recruiter who has built talent teams from scratch.",
     paragraphs: [

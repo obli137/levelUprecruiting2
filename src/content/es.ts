@@ -83,7 +83,7 @@ export const es: HomeContent = {
     ],
   },
   about: {
-    photoPlaceholder: "Foto del fundador",
+    photoAlt: "Mariano Obligado en el escenario, dando una charla sobre IA",
     eyebrow: "Nosotros",
     title: "Un reclutador que armó equipos de talento desde cero.",
     paragraphs: [

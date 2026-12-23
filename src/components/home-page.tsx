@@ -148,9 +148,13 @@ function About({ about }: Pick<HomeContent, "about">) {
   return (
     <section id="about" className="py-24">
       <Container className="flex flex-wrap items-center gap-14">
-        <div className="flex aspect-[4/5] flex-[0_1_340px] items-center justify-center rounded-xl bg-line text-[14px] text-muted">
-          {about.photoPlaceholder}
-        </div>
+        <Image
+          src="/img/mariano.webp"
+          alt={about.photoAlt}
+          width={680}
+          height={850}
+          className="aspect-[4/5] h-auto min-w-0 flex-[0_1_340px] rounded-xl object-cover max-sm:flex-[1_1_100%]"
+        />
         <div className="min-w-0 flex-[1_1_420px]">
           <Eyebrow>{about.eyebrow}</Eyebrow>
           <SectionTitle>{about.title}</SectionTitle>
