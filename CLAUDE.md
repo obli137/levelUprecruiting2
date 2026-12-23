@@ -39,6 +39,7 @@ Read `design/design-system.md` and `design/tokens.json` before changing anything
 ## Pending
 
 - `[X days]` to first shortlist, replacement guarantee terms (both pages).
+- Name of the client with the X and check mark logo (`[Client name]` in `src/content/clients.ts`, used as alt text).
 - Founder photo (placeholder box in About, 4:5).
 - Flat vector version of the logo for favicon/header (current favicon is a crop of the 3D emblem).
 - Optional: regenerate step-search and step-vetting with less wear; step-hire reads more as a shield than a key/badge.

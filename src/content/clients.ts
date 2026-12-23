@@ -20,4 +20,6 @@ export const clients: {
   { name: "Variacode", logo: "/img/clients/variacode.webp", width: 62, height: 64 },
   { name: "Mindtech", logo: "/img/clients/mindtech.webp", width: 146, height: 20 },
   { name: "Southteams", logo: "/img/clients/southteams.webp", width: 175, height: 24 },
+  // Pending: company name.
+  { name: "[Client name]", logo: "/img/clients/x-check.webp", width: 60, height: 60 },
 ];
