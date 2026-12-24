@@ -24,8 +24,8 @@ export const en: HomeContent = {
   },
   hero: {
     eyebrow: "Tech recruiting for the AI era",
-    title: "Engineers for the AI era.",
-    titleAccent: "Pay when they start.",
+    title: "Engineers worth the wait.",
+    titleAccent: "Without the wait.",
     lead: "Recruiter-led, AI-powered. We find senior engineers who already build with AI, from a network of 50,000 we have grown over 15 years.",
     rolesCta: "See the roles we fill →",
     imageAlt: "levelUp visor emblem in purple armor plates with a cyan glow",

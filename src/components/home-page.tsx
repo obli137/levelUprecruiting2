@@ -36,7 +36,7 @@ function Hero({ content }: { content: HomeContent }) {
         <div className="min-w-0 flex-[1_1_480px]">
           <Eyebrow>{hero.eyebrow}</Eyebrow>
           <h1 className="mb-5 font-display text-[clamp(40px,5vw,62px)] leading-[1.05] font-bold tracking-[-1.5px]">
-            {hero.title} <span className="text-teal">{hero.titleAccent}</span>
+            {hero.title} <span className="block text-teal">{hero.titleAccent}</span>
           </h1>
           <p className="mb-8 max-w-[540px] text-[19px] text-muted">{hero.lead}</p>
           <div className="mb-10 flex flex-wrap gap-3">

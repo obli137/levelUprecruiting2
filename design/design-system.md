@@ -12,7 +12,7 @@ Hiring managers, CTOs y fundadores que necesitan ingenieros senior que ya trabaj
 
 - **Idioma:** inglés como versión principal (`/`), español como segunda (`/es/`). Selector "EN · ES" en el header; el idioma activo va en violet y el otro es un link.
 - **Español con voseo:** "Pagás cuando empieza", "Escribinos por WhatsApp".
-- **El modelo comercial es el gancho:** "Pay when they start." / "Pagás cuando empieza." Aparece en el hero, en Precios, en el FAQ y en el cierre. No se publican porcentajes.
+- **El modelo comercial es el gancho:** "Pay when they start." / "Pagás cuando empieza." Aparece en Precios, en el FAQ y en el cierre. No se publican porcentajes.
 - **Recruiter-led, AI-powered.** La IA nos hace más rápidos; el criterio es del reclutador.
 - **Sin anclaje geográfico.** No se habla de "LatAm → US" ni de zonas horarias en el mensaje principal.
 - **Frases cortas con datos reales:** "15 years recruiting tech talent", "50,000 engineers in our network". Nunca se inventa una métrica.

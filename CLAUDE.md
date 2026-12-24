@@ -34,7 +34,8 @@ Read `design/design-system.md` and `design/tokens.json` before changing anything
 ## Copy rules
 
 - English first; Spanish uses voseo ("Pagás cuando empieza", "Escribinos por WhatsApp").
-- Hook: "Pay when they start." Never publish percentages.
+- Home headline, by Mariano: "Engineers worth the wait. Without the wait." / "Ingenieros que valen la espera. Sin la espera."
+- Pricing hook: "Pay when they start." Never publish percentages.
 - "Recruiter-led, AI-powered." No geographic anchoring (no "LatAm → US", no time-zone pitch). Exception: the About page, whose text Mariano asked to copy as it was.
 - Guarantee: 90 days from the start date; if the hire resigns, free replacement. It covers resignation only, so do not word it more broadly.
 - First candidates presented in 3 to 5 business days.
