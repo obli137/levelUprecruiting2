@@ -24,7 +24,7 @@ export const es: HomeContent = {
   },
   hero: {
     eyebrow: "Reclutamiento tech para la era de la IA",
-    title: "Ingenieros que valen la espera.",
+    title: "Talento que vale la espera.",
     titleAccent: "Sin la espera.",
     lead: "Reclutadores al frente, potenciados con IA. Encontramos ingenieros senior que ya construyen con IA, en una red de 50.000 que armamos durante 15 años.",
     rolesCta: "Ver los roles que cubrimos →",
