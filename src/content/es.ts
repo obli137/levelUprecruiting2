@@ -19,6 +19,8 @@ export const es: HomeContent = {
     about: "Nosotros",
     more: "Más servicios",
     blog: "Blog",
+    openMenu: "Abrir menú",
+    closeMenu: "Cerrar menú",
   },
   hero: {
     eyebrow: "Reclutamiento tech para la era de la IA",

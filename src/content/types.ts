@@ -11,7 +11,7 @@ export type HomeContent = {
   meta: { title: string; description: string };
   emblemAlt: string;
   contactCta: string;
-  nav: { how: string; roles: string; pricing: string; about: string; more: string; blog: string };
+  nav: { how: string; roles: string; pricing: string; about: string; more: string; blog: string; openMenu: string; closeMenu: string };
   hero: {
     eyebrow: string;
     title: string;
