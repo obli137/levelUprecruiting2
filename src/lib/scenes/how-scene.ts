@@ -79,7 +79,7 @@ function createNetwork() {
         float d = length(gl_PointCoord - .5);
         if (d > .5) discard;
         vec3 color = mix(vec3(.30, .18, .50), vec3(.05, .50, .60), clamp(vHit * 1.3, 0., 1.));
-        gl_FragColor = vec4(color, (vAlpha + vHit * .6) * smoothstep(.5, .3, d));
+        gl_FragColor = vec4(color, (vAlpha + vHit * .6) * (1. - smoothstep(.3, .5, d)));
       }`,
   });
   return { points: new Points(geometry, material), uniforms };

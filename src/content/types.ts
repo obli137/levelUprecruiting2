@@ -5,6 +5,9 @@ export type Locale = "en" | "es";
 
 type Item = { title: string; text: string };
 
+/** The 3D scene has exactly three steps. `count` is how many engineers are left at each one. */
+export type HowStep = Item & { count: string; image: string; imageAlt: string };
+
 /** Both languages must fill every field, so a missing translation fails the build. */
 export type HomeContent = {
   locale: Locale;
@@ -26,8 +29,7 @@ export type HomeContent = {
   how: {
     eyebrow: string;
     title: string;
-    /** `count` is how many engineers are left at each step of the 3D scene. */
-    steps: (Item & { count: string; image: string; imageAlt: string })[];
+    steps: [HowStep, HowStep, HowStep];
   };
   pricing: {
     eyebrow: string;

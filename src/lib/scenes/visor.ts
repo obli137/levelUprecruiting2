@@ -168,11 +168,19 @@ function strip(from: Step, to: Step, side: number, material: Material) {
 
 export type VisorTextures = { surface: Texture; glow: Texture };
 
+const LOADING_LIMIT_MS = 10_000;
+
+/** Rejects if the textures take too long, so that the page can go back to its version without 3D. */
 export async function loadVisorTextures(): Promise<VisorTextures> {
   const loader = new TextureLoader();
-  const [surface, glow] = await Promise.all([
-    loader.loadAsync("/img/visor-texture.webp"),
-    loader.loadAsync("/img/visor-glow.webp"),
+  const [surface, glow] = await Promise.race([
+    Promise.all([
+      loader.loadAsync("/img/visor-texture.webp"),
+      loader.loadAsync("/img/visor-glow.webp"),
+    ]),
+    new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error("The visor textures did not load in time")), LOADING_LIMIT_MS),
+    ),
   ]);
   for (const texture of [surface, glow]) {
     texture.colorSpace = SRGBColorSpace;

@@ -19,7 +19,11 @@ export function HeroVisor({ children }: { children: ReactNode }) {
         if (cancelled || !canvas.current) return;
         const dispose = await startHeroScene({
           canvas: canvas.current,
-          onLost: () => setLive(false),
+          onLost: () => {
+            stop?.();
+            stop = undefined;
+            setLive(false);
+          },
         });
         if (cancelled) return dispose();
         stop = dispose;
