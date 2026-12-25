@@ -118,6 +118,22 @@ export const talentDexEs: TalentDexContent = {
         text: "El Forward Deployed Engineer construye para un cliente por vez, cerca de su equipo. El Product Engineer construye para todos tus usuarios.",
       },
     },
+    "data-scientist": {
+      summary:
+        "Usa datos y estadística para responder preguntas de negocio y anticipar lo que va a pasar.",
+      does: [
+        "Convierte una duda del negocio en una pregunta que los datos pueden responder.",
+        "Explora los datos y pone a prueba hipótesis.",
+        "Diseña experimentos y mide su efecto.",
+        "Arma prototipos de modelos predictivos y explica sus resultados.",
+      ],
+      result: "Respuestas con evidencia detrás, y modelos que muestran si una idea vale la pena.",
+      hireWhen: "Tenés muchos datos y las decisiones importantes todavía dependen de la intuición.",
+      versus: {
+        role: "ml-engineer",
+        text: "El Data Scientist investiga y prueba si conviene construir un modelo. El ML Engineer lo lleva a producción y lo mantiene funcionando.",
+      },
+    },
     "data-engineer": {
       summary:
         "Construye las cañerías que juntan los datos de todos los sistemas, los limpian y los dejan listos para usar.",
@@ -148,6 +164,22 @@ export const talentDexEs: TalentDexContent = {
       versus: {
         role: "data-engineer",
         text: "El Analytics Engineer trabaja cerca del negocio, en el significado y las métricas. El Data Engineer se ocupa de juntar y mover los datos.",
+      },
+    },
+    "data-analyst": {
+      summary:
+        "Lee los datos de la empresa y los convierte en reportes y respuestas que ayudan a decidir.",
+      does: [
+        "Responde con datos las preguntas de ventas, producto o finanzas.",
+        "Arma tableros para seguir el negocio.",
+        "Detecta cambios y explica qué hay detrás.",
+        "Controla que los números estén bien antes de compartirlos.",
+      ],
+      result: "Reportes claros y respuestas a tiempo para tomar una decisión.",
+      hireWhen: "Tus equipos piden datos todas las semanas y nadie tiene tiempo de prepararlos.",
+      versus: {
+        role: "analytics-engineer",
+        text: "El Data Analyst usa los datos para responder preguntas. El Analytics Engineer construye las tablas y métricas de donde salen esas respuestas.",
       },
     },
     "product-engineer": {
@@ -214,6 +246,22 @@ export const talentDexEs: TalentDexContent = {
         text: "El Backend Engineer escribe los servicios. El Cloud Engineer construye el entorno donde corren.",
       },
     },
+    "mobile-engineer": {
+      summary:
+        "Construye las aplicaciones que la gente instala en el teléfono, para iPhone, Android o los dos.",
+      does: [
+        "Construye las pantallas y la lógica de la aplicación.",
+        "Usa lo que ofrece el teléfono: cámara, ubicación, notificaciones.",
+        "Logra que funcione con mala conexión y poca batería.",
+        "Publica versiones en las tiendas y sigue los errores.",
+      ],
+      result: "Una aplicación rápida, estable y disponible en las tiendas.",
+      hireWhen: "Tus clientes usan el producto sobre todo en el teléfono, o necesitan funciones que un sitio no puede dar.",
+      versus: {
+        role: "frontend-engineer",
+        text: "El Mobile Engineer construye aplicaciones que se instalan. El Frontend Engineer construye interfaces que se abren en el navegador.",
+      },
+    },
     "salesforce-developer": {
       summary:
         "Adapta Salesforce a la forma en que tu empresa vende y atiende clientes, con código donde la configuración estándar no alcanza.",
@@ -260,6 +308,22 @@ export const talentDexEs: TalentDexContent = {
       versus: {
         role: "cloud-engineer",
         text: "El DevOps / SRE trabaja en cómo se publica el software y cómo se mantiene en pie. El Cloud Engineer trabaja en la infraestructura que hay debajo. En equipos chicos, una persona hace las dos cosas.",
+      },
+    },
+    "security-engineer": {
+      summary:
+        "Protege tus sistemas y datos: encuentra los puntos débiles antes que un atacante y prepara la respuesta.",
+      does: [
+        "Revisa código, sistemas y accesos en busca de riesgos.",
+        "Pone a prueba las defensas con ataques controlados.",
+        "Monitorea actividad sospechosa y responde a incidentes.",
+        "Ayuda a cumplir los requisitos de seguridad de clientes y auditorías.",
+      ],
+      result: "Riesgos conocidos y priorizados, y un plan para cuando algo pase.",
+      hireWhen: "Manejás datos sensibles, o un cliente grande te pide garantías de seguridad antes de firmar.",
+      versus: {
+        role: "cloud-engineer",
+        text: "El Security Engineer busca cómo se podría atacar un sistema. El Cloud Engineer construye y mantiene la infraestructura, y la seguridad es una parte de su trabajo.",
       },
     },
     "solutions-architect": {
@@ -358,6 +422,22 @@ export const talentDexEs: TalentDexContent = {
         text: "El UX Researcher estudia a las personas que usan el producto. El Business Analyst estudia cómo trabaja la empresa y qué necesita de un sistema.",
       },
     },
+    "product-manager": {
+      summary:
+        "Decide qué problemas tiene que resolver el producto y en qué orden, y logra que todos trabajen hacia el mismo objetivo.",
+      does: [
+        "Aprende de los usuarios, del mercado y de los datos.",
+        "Define prioridades y explica por qué.",
+        "Acuerda con diseño e ingeniería qué se construye.",
+        "Mide el resultado y decide cómo seguir.",
+      ],
+      result: "Un producto con rumbo: el equipo sabe qué construye y para qué.",
+      hireWhen: "La lista de pedidos no para de crecer y las prioridades cambian según quién pide.",
+      versus: {
+        role: "project-manager",
+        text: "El Product Manager decide qué construir y por qué. El Project Manager se asegura de que lo decidido se entregue a tiempo.",
+      },
+    },
     "business-analyst": {
       summary:
         "Traduce entre el negocio y el equipo técnico: qué necesita la empresa y qué hay que construir.",
@@ -372,6 +452,22 @@ export const talentDexEs: TalentDexContent = {
       versus: {
         role: "solutions-architect",
         text: "El Business Analyst define qué necesita el negocio. El Solutions Architect define cómo lo va a resolver la tecnología.",
+      },
+    },
+    "project-manager": {
+      summary:
+        "Coordina personas, fechas y presupuesto para que un proyecto termine como se acordó.",
+      does: [
+        "Planifica las etapas, las fechas y quién hace qué.",
+        "Sigue el avance y avisa temprano cuando algo se atrasa.",
+        "Resuelve trabas entre equipos y proveedores.",
+        "Mantiene al tanto a clientes y dirección.",
+      ],
+      result: "Proyectos que terminan, sin sorpresas de fechas ni de costo.",
+      hireWhen: "Varios equipos o proveedores dependen unos de otros y nadie ve el plan completo.",
+      versus: {
+        role: "engineering-manager",
+        text: "El Project Manager cuida el plan de un proyecto. El Engineering Manager cuida a las personas de un equipo, más allá de un proyecto puntual.",
       },
     },
     "technical-recruiter": {

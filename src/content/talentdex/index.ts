@@ -73,6 +73,14 @@ export const roles: Role[] = [
     aliases: ["FDE", "Deployment Engineer", "Customer Engineer"],
   },
   {
+    id: "data-scientist",
+    name: "Data Scientist",
+    types: ["data", "ai"],
+    focus: { code: 3, models: 4, data: 5, interface: 1, infrastructure: 1, people: 3, team: 1 },
+    tools: ["Python", "SQL", "pandas", "scikit-learn", "Jupyter", "A/B testing"],
+    aliases: ["Applied Scientist", "Decision Scientist"],
+  },
+  {
     id: "data-engineer",
     name: "Data Engineer",
     types: ["data"],
@@ -87,6 +95,14 @@ export const roles: Role[] = [
     focus: { code: 3, models: 1, data: 5, interface: 2, infrastructure: 2, people: 3, team: 2 },
     tools: ["SQL", "dbt", "BigQuery", "Snowflake", "Looker", "Git"],
     aliases: ["BI Engineer", "BI Developer"],
+  },
+  {
+    id: "data-analyst",
+    name: "Data Analyst",
+    types: ["data", "business"],
+    focus: { code: 2, models: 1, data: 5, interface: 3, infrastructure: 1, people: 4, team: 2 },
+    tools: ["SQL", "Excel", "Power BI", "Tableau", "Looker", "Python"],
+    aliases: ["BI Analyst", "Product Analyst", "Reporting Analyst"],
   },
   {
     id: "product-engineer",
@@ -121,6 +137,14 @@ export const roles: Role[] = [
     aliases: ["Backend Developer", "Server-side Engineer", "API Engineer"],
   },
   {
+    id: "mobile-engineer",
+    name: "Mobile Engineer",
+    types: ["software"],
+    focus: { code: 5, models: 1, data: 1, interface: 5, infrastructure: 1, people: 2, team: 1 },
+    tools: ["Swift", "Kotlin", "React Native", "Flutter", "Xcode", "Android Studio"],
+    aliases: ["iOS Developer", "Android Developer", "Mobile Developer"],
+  },
+  {
     id: "salesforce-developer",
     name: "Salesforce Developer",
     types: ["software", "business"],
@@ -143,6 +167,14 @@ export const roles: Role[] = [
     focus: { code: 4, models: 1, data: 1, interface: 1, infrastructure: 5, people: 1, team: 3 },
     tools: ["Kubernetes", "Terraform", "GitHub Actions", "Prometheus", "Grafana", "Python"],
     aliases: ["Site Reliability Engineer", "Platform Engineer", "DevOps Engineer"],
+  },
+  {
+    id: "security-engineer",
+    name: "Security Engineer",
+    types: ["cloud", "quality"],
+    focus: { code: 3, models: 1, data: 2, interface: 1, infrastructure: 5, people: 1, team: 3 },
+    tools: ["OWASP", "SIEM", "IAM", "Burp Suite", "Python", "AWS"],
+    aliases: ["Cybersecurity Engineer", "AppSec Engineer", "DevSecOps Engineer"],
   },
   {
     id: "solutions-architect",
@@ -193,12 +225,28 @@ export const roles: Role[] = [
     aliases: ["User Researcher", "Design Researcher"],
   },
   {
+    id: "product-manager",
+    name: "Product Manager",
+    types: ["product", "business"],
+    focus: { code: 1, models: 1, data: 3, interface: 3, infrastructure: 1, people: 5, team: 5 },
+    tools: ["Jira", "Linear", "Notion", "Amplitude", "Figma", "SQL"],
+    aliases: ["Product Owner", "Technical Product Manager"],
+  },
+  {
     id: "business-analyst",
     name: "Business Analyst",
     types: ["business"],
     focus: { code: 1, models: 1, data: 3, interface: 2, infrastructure: 1, people: 5, team: 3 },
     tools: ["Jira", "Confluence", "BPMN", "Excel", "SQL", "Miro"],
     aliases: ["Functional Analyst", "Systems Analyst", "Business Systems Analyst"],
+  },
+  {
+    id: "project-manager",
+    name: "Project Manager",
+    types: ["business", "leadership"],
+    focus: { code: 1, models: 1, data: 1, interface: 1, infrastructure: 1, people: 4, team: 5 },
+    tools: ["Jira", "Asana", "Confluence", "Google Sheets", "Scrum", "Kanban"],
+    aliases: ["Scrum Master", "Delivery Manager", "Program Manager"],
   },
   {
     id: "technical-recruiter",
