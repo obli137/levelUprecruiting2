@@ -54,18 +54,21 @@ export const en: HomeContent = {
       {
         title: "Search",
         text: "We map the role with you, then search our 50,000-engineer network and the market.",
+        count: "50,000",
         image: "/img/step-search.webp",
         imageAlt: "Radar emblem",
       },
       {
         title: "Vetting",
         text: "Recruiter interviews and technical screening. You get a short list with a skill-by-skill match in 3 to 5 business days.",
+        count: "3",
         image: "/img/step-vetting.webp",
         imageAlt: "Shield emblem with a checkmark",
       },
       {
         title: "Hire",
         text: "You interview and choose. We help close the offer. You pay when they start.",
+        count: "1",
         image: "/img/step-hire.webp",
         imageAlt: "Access badge emblem",
       },

@@ -26,7 +26,8 @@ export type HomeContent = {
   how: {
     eyebrow: string;
     title: string;
-    steps: (Item & { image: string; imageAlt: string })[];
+    /** `count` is how many engineers are left at each step of the 3D scene. */
+    steps: (Item & { count: string; image: string; imageAlt: string })[];
   };
   pricing: {
     eyebrow: string;

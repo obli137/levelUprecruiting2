@@ -47,6 +47,13 @@
   --font-display: var(--font-space-grotesk), system-ui, sans-serif;
 }
 
+/* When "How it works" is the 3D scene instead of the cards. */
+@custom-variant story {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 560px) {
+    @slot;
+  }
+}
+
 @layer base {
   body {
     background: var(--color-bg);
