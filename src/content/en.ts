@@ -37,17 +37,6 @@ export const en: HomeContent = {
     ],
   },
   clients: { label: "Some of our clients" },
-  roles: {
-    eyebrow: "Roles we hire",
-    title: "Senior engineers who ship, not just pass interviews.",
-    cta: "Hire for this role →",
-    items: [
-      { title: "AI & ML engineers", text: "LLM apps, RAG, evals, MLOps." },
-      { title: "Forward Deployed Engineers", text: "Engineers who build with your customers." },
-      { title: "Data engineers", text: "Pipelines, warehouses, analytics platforms." },
-      { title: "Product & full-stack", text: "Product engineers, frontend, backend." },
-    ],
-  },
   how: {
     eyebrow: "How it works",
     title: "From kickoff to first day, in three steps.",

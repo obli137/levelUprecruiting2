@@ -1,28 +1,39 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { focusAreas, roles, roleTypes } from "@/content/talentdex";
+import { focusAreas, previewRoles, roles, roleTypes } from "@/content/talentdex";
 import type { Role, RoleType, TalentDexContent } from "@/content/talentdex/types";
 import type { HomeContent, Locale } from "@/content/types";
 import { whatsappUrl } from "@/lib/site";
-import { rolePath, roleNumber, talentDexPath } from "@/lib/talentdex";
+import { findRole, rolePath, roleNumber, talentDexPath } from "@/lib/talentdex";
 import { ClosingCard } from "./closing-card";
 import { PageShell } from "./page-shell";
-import { CardLink, Container, Eyebrow, pageTitleStyle } from "./ui";
+import { RolePreview } from "./role-preview";
+import { CardLink, Container, Eyebrow, pageTitleStyle, SectionTitle } from "./ui";
 
-const typeColor: Record<RoleType, string> = {
-  ai: "bg-teal",
-  data: "bg-brass",
-  product: "bg-violet",
-  cloud: "bg-subtle",
+const typeStyle: Record<RoleType, string> = {
+  ai: "border-teal bg-teal text-on-violet",
+  data: "border-brass bg-brass text-on-violet",
+  software: "border-violet-line bg-violet-line text-on-violet",
+  cloud: "border-subtle bg-subtle text-on-violet",
+  quality: "border-teal bg-bg text-teal",
+  design: "border-lavender bg-lavender text-ink",
+  product: "border-violet bg-violet text-on-violet",
+  business: "border-brass bg-bg text-brass",
+  leadership: "border-ink bg-ink text-on-violet",
 };
 
 /** Radio buttons that hide cards with CSS alone, as in the blog's topic filter. */
 const hiddenWhen: Record<RoleType, string> = {
   ai: "group-has-[[value=ai]:checked]/dex:hidden",
   data: "group-has-[[value=data]:checked]/dex:hidden",
-  product: "group-has-[[value=product]:checked]/dex:hidden",
+  software: "group-has-[[value=software]:checked]/dex:hidden",
   cloud: "group-has-[[value=cloud]:checked]/dex:hidden",
+  quality: "group-has-[[value=quality]:checked]/dex:hidden",
+  design: "group-has-[[value=design]:checked]/dex:hidden",
+  product: "group-has-[[value=product]:checked]/dex:hidden",
+  business: "group-has-[[value=business]:checked]/dex:hidden",
+  leadership: "group-has-[[value=leadership]:checked]/dex:hidden",
 };
 
 const focusRing =
@@ -64,8 +75,47 @@ export function TalentDexPage({ content }: { content: HomeContent }) {
           </Device>
         </Container>
       </section>
-      <ClosingCard closing={content.closing} cta={content.contactCta} />
+      <ClosingCard closing={dex.closing} cta={content.contactCta} />
     </PageShell>
+  );
+}
+
+/** The home page's section on roles: the device with a few of them, and the way to the rest. */
+export function TalentDexPreview({ content }: { content: HomeContent }) {
+  const { talentDex: dex, locale } = content;
+  const slots = previewRoles.map((id) => {
+    const { name } = findRole(id)!;
+    const { summary, hireWhen, versus } = dex.roles[id];
+    return {
+      id,
+      name,
+      summary,
+      href: rolePath(locale, id),
+      details: [
+        { title: dex.hireWhen, text: hireWhen },
+        { title: dex.versus(findRole(versus.role)!.name), text: versus.text },
+      ],
+    };
+  });
+  return (
+    <section id="roles" className="py-24">
+      <Container className="max-sm:px-4">
+        <div className="mb-10 max-sm:px-4">
+          <Eyebrow>{dex.home.eyebrow}</Eyebrow>
+          <SectionTitle className="mb-4 max-w-[720px]">{dex.home.title}</SectionTitle>
+          <p className="max-w-[600px] text-[18px] text-muted">{dex.home.text}</p>
+        </div>
+        <Device label={`${roles.length} roles`}>
+          <RolePreview slots={slots} openLabel={dex.home.open} />
+          <Link
+            href={talentDexPath(locale)}
+            className={`mt-5 flex min-h-12 items-center justify-center rounded-md bg-cyan px-4 text-center text-[15px] font-semibold text-ink hover:bg-on-violet ${focusRing}`}
+          >
+            {dex.home.all(roles.length)}
+          </Link>
+        </Device>
+      </Container>
+    </section>
   );
 }
 
@@ -136,7 +186,7 @@ export function RolePage({ content, role }: { content: HomeContent; role: Role }
   const index = roles.indexOf(role);
   const previous = roles[(index - 1 + roles.length) % roles.length];
   const next = roles[(index + 1) % roles.length];
-  const versus = roles.find(({ id }) => id === entry.versus.role)!;
+  const versus = findRole(entry.versus.role)!;
   return (
     <PageShell
       content={content}
@@ -201,6 +251,8 @@ export function RolePage({ content, role }: { content: HomeContent; role: Role }
                     </li>
                   ))}
                 </ul>
+                <EntryTitle>{dex.aliases}</EntryTitle>
+                <p className="mb-7 text-text">{role.aliases.join(" · ")}</p>
                 <div className="flex items-center gap-5 rounded-card-sm border border-line bg-surface p-5 max-sm:items-start max-sm:gap-3 max-sm:p-4">
                   <Character id={versus.id} className="w-24 flex-none max-sm:w-16" />
                   <div>
@@ -216,7 +268,7 @@ export function RolePage({ content, role }: { content: HomeContent; role: Role }
           </Device>
         </Container>
       </section>
-      <ClosingCard closing={content.closing} cta={content.contactCta} />
+      <ClosingCard closing={dex.closing} cta={content.contactCta} />
     </PageShell>
   );
 }
@@ -282,7 +334,7 @@ function TypeChips({ types, dex, outlined, className = "" }: {
       {types.map((type) => (
         <li
           key={type}
-          className={`rounded-sm border px-2 py-0.5 text-[13px] font-semibold text-on-violet ${typeColor[type]} ${outlined ? "border-lavender" : "border-transparent"}`}
+          className={`rounded-sm border px-2 py-0.5 text-[13px] font-semibold ${typeStyle[type]} ${outlined ? "outline outline-lavender" : ""}`}
         >
           {dex.types[type]}
         </li>
@@ -326,7 +378,7 @@ function Focus({ role, dex }: { role: Role; dex: TalentDexContent }) {
   return (
     <div className="grow rounded-lg bg-ink p-5 max-[960px]:order-last">
       <h2 className="mb-4 font-display text-[17px] font-bold">{dex.focusTitle}</h2>
-      <dl className="space-y-3">
+      <dl className="space-y-2.5">
         {focusAreas.map((area) => (
           <div key={area} className="flex items-center justify-between gap-3">
             <dt className="text-[14px] text-on-ink-muted">{dex.focusAreas[area]}</dt>

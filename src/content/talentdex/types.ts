@@ -9,11 +9,40 @@ export type RoleId =
   | "full-stack-engineer"
   | "frontend-engineer"
   | "backend-engineer"
-  | "cloud-engineer";
+  | "salesforce-developer"
+  | "cloud-engineer"
+  | "devops-sre"
+  | "solutions-architect"
+  | "manual-qa"
+  | "qa-automation-engineer"
+  | "product-designer"
+  | "ux-ui-designer"
+  | "ux-researcher"
+  | "business-analyst"
+  | "technical-recruiter"
+  | "staff-engineer"
+  | "engineering-manager"
+  | "cto";
 
-export type RoleType = "ai" | "data" | "product" | "cloud";
+export type RoleType =
+  | "ai"
+  | "data"
+  | "software"
+  | "cloud"
+  | "quality"
+  | "design"
+  | "product"
+  | "business"
+  | "leadership";
 
-export type FocusArea = "models" | "data" | "interface" | "infrastructure" | "people";
+export type FocusArea =
+  | "code"
+  | "models"
+  | "data"
+  | "interface"
+  | "infrastructure"
+  | "people"
+  | "team";
 
 /** What does not change between languages. Role names stay in English in both, as in job posts. */
 export type Role = {
@@ -24,6 +53,8 @@ export type Role = {
   /** How much each area weighs in a typical week, from 1 to 5. A guide by levelUp, not a measurement. */
   focus: Record<FocusArea, 1 | 2 | 3 | 4 | 5>;
   tools: string[];
+  /** Other names the role is posted under. */
+  aliases: string[];
 };
 
 export type RoleEntry = {
@@ -40,7 +71,8 @@ export type TalentDexContent = {
   title: string;
   lead: string;
   description: string;
-  homeCta: string;
+  /** The preview on the home page. */
+  home: { eyebrow: string; title: string; text: string; open: string; all: (count: number) => string };
   filterLabel: string;
   allTypes: string;
   types: Record<RoleType, string>;
@@ -56,8 +88,10 @@ export type TalentDexContent = {
   does: string;
   result: string;
   tools: string;
+  aliases: string;
   hireWhen: string;
   versus: (name: string) => string;
   versusCta: (name: string) => string;
+  closing: { title: string; text: string };
   roles: Record<RoleId, RoleEntry>;
 };

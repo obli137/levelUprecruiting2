@@ -6,10 +6,26 @@ export const talentDexEs: TalentDexContent = {
   lead: "Qué hace realmente cada rol que contratamos, en palabras simples. Elegí uno para abrir su ficha.",
   description:
     "Guía en palabras simples de los roles tech que contrata levelUp: qué hace cada uno, qué entrega, qué herramientas usa y cuándo lo necesitás.",
-  homeCta: "¿Qué hace cada rol? Abrí la TalentDex →",
+  home: {
+    eyebrow: "Roles que cubrimos",
+    title: "Conocemos por dentro los roles que contratamos.",
+    text: "Qué hace cada uno, cuándo lo necesitás y con qué otro rol se confunde. Elegí uno.",
+    open: "Abrir la ficha completa →",
+    all: (count) => `Ver los ${count} roles en la TalentDex →`,
+  },
   filterLabel: "Filtrar roles por tipo",
   allTypes: "Todos",
-  types: { ai: "IA", data: "Datos", product: "Producto", cloud: "Cloud" },
+  types: {
+    ai: "IA",
+    data: "Datos",
+    software: "Software",
+    cloud: "Cloud",
+    quality: "Calidad",
+    design: "Diseño",
+    product: "Producto",
+    business: "Negocio",
+    leadership: "Liderazgo",
+  },
   unknown: { title: "¿Otro rol?", cta: "Consultanos por WhatsApp" },
   back: "Todos los roles",
   previous: "Rol anterior",
@@ -17,19 +33,26 @@ export const talentDexEs: TalentDexContent = {
   focusTitle: "Dónde pone el foco",
   focusNote: "Es una guía sobre un rol típico. Cambia en cada empresa.",
   focusAreas: {
+    code: "Código",
     models: "Modelos de IA",
     data: "Datos",
     interface: "Interfaz",
     infrastructure: "Infraestructura",
     people: "Usuarios y clientes",
+    team: "Equipo y estrategia",
   },
   focusValue: (value) => `${value} de 5`,
   does: "Qué hace",
   result: "Qué te deja",
   tools: "Herramientas habituales",
+  aliases: "También se publica como",
   hireWhen: "Te conviene cuando",
   versus: (name) => `En qué se diferencia: ${name}`,
   versusCta: (name) => `Ver ${name} →`,
+  closing: {
+    title: "¿Buscás alguno de estos roles?",
+    text: "Contanos qué necesitás. Pagás cuando empieza.",
+  },
   roles: {
     "ai-engineer": {
       summary:
@@ -191,6 +214,22 @@ export const talentDexEs: TalentDexContent = {
         text: "El Backend Engineer escribe los servicios. El Cloud Engineer construye el entorno donde corren.",
       },
     },
+    "salesforce-developer": {
+      summary:
+        "Adapta Salesforce a la forma en que tu empresa vende y atiende clientes, con código donde la configuración estándar no alcanza.",
+      does: [
+        "Construye pantallas, automatizaciones y reglas de negocio dentro de Salesforce.",
+        "Lo conecta con tus otros sistemas, como facturación o soporte.",
+        "Mantiene limpios los datos de clientes y en orden los permisos.",
+        "Prueba y publica cambios sin interrumpir al equipo de ventas.",
+      ],
+      result: "Un CRM que sigue tu proceso y le ahorra trabajo manual al equipo.",
+      hireWhen: "Tu equipo esquiva Salesforce con planillas, o la configuración ya no cubre lo que necesitás.",
+      versus: {
+        role: "backend-engineer",
+        text: "El Salesforce Developer construye dentro de una plataforma y conoce sus reglas y sus límites. El Backend Engineer construye servicios desde cero, con cualquier tecnología.",
+      },
+    },
     "cloud-engineer": {
       summary:
         "Diseña y mantiene la infraestructura en la nube donde corre tu software: servidores, redes, permisos y backups.",
@@ -205,6 +244,198 @@ export const talentDexEs: TalentDexContent = {
       versus: {
         role: "backend-engineer",
         text: "El Cloud Engineer cuida el terreno donde corre el software. El Backend Engineer construye el software.",
+      },
+    },
+    "devops-sre": {
+      summary:
+        "Hace que publicar software sea rápido y seguro, y lo mantiene funcionando cuando algo falla.",
+      does: [
+        "Automatiza el camino desde un cambio de código hasta producción.",
+        "Arma el monitoreo y las alertas que detectan los problemas temprano.",
+        "Lidera la respuesta ante caídas y la revisión posterior.",
+        "Acuerda con el equipo cuánta falla es aceptable, y la mide.",
+      ],
+      result: "Publicaciones frecuentes, caídas más cortas y datos claros sobre qué tan confiable es el sistema.",
+      hireWhen: "Cada publicación es un evento, o te enterás de las caídas por tus clientes.",
+      versus: {
+        role: "cloud-engineer",
+        text: "El DevOps / SRE trabaja en cómo se publica el software y cómo se mantiene en pie. El Cloud Engineer trabaja en la infraestructura que hay debajo. En equipos chicos, una persona hace las dos cosas.",
+      },
+    },
+    "solutions-architect": {
+      summary:
+        "Diseña cómo encajan las piezas de un sistema para resolver una necesidad de negocio, antes de que el equipo empiece a construir.",
+      does: [
+        "Convierte requisitos de negocio en un diseño técnico.",
+        "Compara opciones y explica el costo, el riesgo y el tiempo de cada una.",
+        "Define cómo se conectan los sistemas y cómo comparten datos.",
+        "Acompaña a los equipos que lo construyen y ajusta el diseño.",
+      ],
+      result: "Un diseño que entienden negocio e ingeniería, con las decisiones y sus costos por escrito.",
+      hireWhen: "Vas a conectar varios sistemas, migrar una plataforma o vender proyectos complejos a clientes grandes.",
+      versus: {
+        role: "staff-engineer",
+        text: "El Solutions Architect parte de una necesidad de negocio o de un cliente y diseña la solución. El Staff Engineer trabaja dentro del equipo de ingeniería y sigue cerca del código en el tiempo.",
+      },
+    },
+    "manual-qa": {
+      summary:
+        "Usa el producto como lo haría una persona real y busca lo que se rompe antes de que lo encuentren tus usuarios.",
+      does: [
+        "Diseña casos de prueba a partir de lo que el producto debería hacer.",
+        "Explora el producto sin guion para encontrar fallas inesperadas.",
+        "Reporta cada problema con los pasos para reproducirlo.",
+        "Confirma que los arreglos funcionan y que no se rompió otra cosa.",
+      ],
+      result: "Menos problemas en producción y reportes claros con los que el equipo puede trabajar.",
+      hireWhen: "Los errores los encuentran tus usuarios, o los desarrolladores prueban su propio trabajo sin tiempo para hacerlo bien.",
+      versus: {
+        role: "qa-automation-engineer",
+        text: "Manual QA aporta criterio humano en funciones nuevas o que cambian. El QA Automation Engineer escribe código que repite los controles ya conocidos.",
+      },
+    },
+    "qa-automation-engineer": {
+      summary:
+        "Escribe programas que prueban tu producto de forma automática cada vez que alguien cambia el código.",
+      does: [
+        "Decide qué controles conviene automatizar.",
+        "Escribe pruebas para pantallas, APIs y recorridos completos de usuario.",
+        "Las ejecuta en cada cambio, antes de que llegue a producción.",
+        "Mantiene las pruebas rápidas y confiables, para que el equipo les crea.",
+      ],
+      result: "Una red de seguridad que avisa en minutos cuando un cambio rompe algo.",
+      hireWhen: "Probar todo a mano antes de cada publicación lleva días.",
+      versus: {
+        role: "manual-qa",
+        text: "El QA Automation Engineer programa controles repetibles. Manual QA explora y juzga lo que un programa no puede, por ejemplo si algo resulta confuso.",
+      },
+    },
+    "product-designer": {
+      summary:
+        "Decide cómo tiene que funcionar y verse el producto para resolver un problema de usuario, de la primera idea al diseño final.",
+      does: [
+        "Ayuda a definir el problema junto con producto e ingeniería.",
+        "Boceta y prototipa varias soluciones.",
+        "Las prueba con usuarios antes de construir.",
+        "Diseña las pantallas finales y las sigue hasta que se publican.",
+      ],
+      result: "Una solución probada con usuarios y lista para construir, con los motivos que la sostienen.",
+      hireWhen: "Tenés un producto digital y las decisiones de diseño las toma quien programa la pantalla.",
+      versus: {
+        role: "ux-ui-designer",
+        text: "El Product Designer también participa en qué construir y mide su efecto. El UX/UI Designer se concentra en cómo funcionan y se ven las pantallas.",
+      },
+    },
+    "ux-ui-designer": {
+      summary:
+        "Diseña las pantallas de una aplicación o un sitio: cómo se recorren y cómo se ven.",
+      does: [
+        "Organiza la información y los pasos de cada recorrido.",
+        "Dibuja wireframes y después las pantallas finales.",
+        "Define colores, tipografía y componentes en un sistema de diseño.",
+        "Prepara los archivos y detalles que necesitan los desarrolladores.",
+      ],
+      result: "Pantallas claras y consistentes, que se pueden construir sin adivinar.",
+      hireWhen: "Vas a lanzar o rediseñar una aplicación o un sitio y necesitás diseñar las pantallas.",
+      versus: {
+        role: "frontend-engineer",
+        text: "El UX/UI Designer diseña las pantallas. El Frontend Engineer las convierte en código que funciona.",
+      },
+    },
+    "ux-researcher": {
+      summary:
+        "Averigua qué necesitan tus usuarios y dónde se traban, hablando con ellos y viéndolos usar el producto.",
+      does: [
+        "Planifica qué necesita aprender el equipo y cómo aprenderlo.",
+        "Hace entrevistas, encuestas y pruebas de usabilidad.",
+        "Encuentra patrones en lo que la gente dice y hace.",
+        "Convierte los hallazgos en recomendaciones para producto y diseño.",
+      ],
+      result: "Decisiones basadas en evidencia de usuarios reales.",
+      hireWhen: "El equipo discute qué quieren los usuarios y nadie les preguntó.",
+      versus: {
+        role: "business-analyst",
+        text: "El UX Researcher estudia a las personas que usan el producto. El Business Analyst estudia cómo trabaja la empresa y qué necesita de un sistema.",
+      },
+    },
+    "business-analyst": {
+      summary:
+        "Traduce entre el negocio y el equipo técnico: qué necesita la empresa y qué hay que construir.",
+      does: [
+        "Releva cómo funciona hoy un proceso y dónde falla.",
+        "Reúne los requisitos de cada área y resuelve las contradicciones.",
+        "Los escribe de forma que el equipo técnico los pueda construir.",
+        "Verifica que lo entregado resuelva la necesidad original.",
+      ],
+      result: "Requisitos claros y acordados por todos, antes de invertir en desarrollo.",
+      hireWhen: "Los proyectos vuelven atrás porque lo que se construyó no es lo que pidió el negocio.",
+      versus: {
+        role: "solutions-architect",
+        text: "El Business Analyst define qué necesita el negocio. El Solutions Architect define cómo lo va a resolver la tecnología.",
+      },
+    },
+    "technical-recruiter": {
+      summary:
+        "Encuentra, evalúa y suma talento tech, y entiende el rol lo suficiente para distinguir un buen perfil de un buen CV.",
+      does: [
+        "Define con el hiring manager qué necesita realmente el rol.",
+        "Busca personas que no están buscando trabajo e inicia la conversación.",
+        "Entrevista y filtra antes de que el equipo técnico invierta su tiempo.",
+        "Acompaña a la persona y a la empresa hasta la oferta.",
+      ],
+      result: "Una lista corta de personas que pueden hacer el trabajo y lo quieren.",
+      hireWhen: "Tus ingenieros pasan horas entrevistando a gente que no encaja, o las búsquedas clave llevan meses abiertas.",
+      versus: {
+        role: "engineering-manager",
+        text: "El Technical Recruiter encuentra y evalúa candidatos para el rol. El Engineering Manager toma la decisión de contratar y después lidera a la persona.",
+      },
+    },
+    "staff-engineer": {
+      summary:
+        "Una persona de ingeniería muy senior que resuelve los problemas que cruzan varios equipos y marca el rumbo técnico, sin tener gente a cargo.",
+      does: [
+        "Toma los problemas técnicos más difíciles o riesgosos.",
+        "Propone un rumbo técnico y logra que los equipos lo acuerden.",
+        "Revisa los diseños clave antes de que cambiarlos sea caro.",
+        "Ayuda a crecer a otros ingenieros.",
+      ],
+      result: "Decisiones técnicas que se sostienen en el tiempo y equipos que construyen en la misma dirección.",
+      hireWhen: "Varios equipos resuelven el mismo problema de formas distintas, o nadie se hace cargo de las grandes decisiones técnicas.",
+      versus: {
+        role: "engineering-manager",
+        text: "Los dos lideran. El Staff Engineer lidera desde el trabajo técnico. El Engineering Manager lidera personas: contratación, crecimiento y prioridades.",
+      },
+    },
+    "engineering-manager": {
+      summary:
+        "Lidera un equipo de ingeniería: quiénes lo integran, en qué trabajan y cómo crecen.",
+      does: [
+        "Contrata, da feedback y acompaña la carrera de cada persona.",
+        "Acuerda prioridades con producto y cuida el foco del equipo.",
+        "Destraba lo que frena el trabajo.",
+        "Responde por lo que el equipo entrega y cuándo.",
+      ],
+      result: "Un equipo estable que entrega de forma predecible y quiere quedarse.",
+      hireWhen: "Una sola persona lidera a demasiados ingenieros, o tu mejor desarrollador pasa el día en reuniones.",
+      versus: {
+        role: "cto",
+        text: "El Engineering Manager lidera uno o pocos equipos en el día a día. El CTO define la estrategia de tecnología de toda la empresa.",
+      },
+    },
+    "cto": {
+      summary:
+        "Define el rumbo tecnológico de la empresa y responde por él ante el CEO, el directorio y los clientes.",
+      does: [
+        "Decide qué construir, qué comprar y qué dejar de mantener.",
+        "Diseña la organización de ingeniería y contrata a sus líderes.",
+        "Administra el presupuesto de tecnología, la seguridad y el riesgo.",
+        "Explica la tecnología en términos de negocio, y el negocio al equipo.",
+      ],
+      result: "Una estrategia de tecnología atada al negocio y una organización capaz de llevarla adelante.",
+      hireWhen: "La tecnología es central en tu negocio y nadie en la mesa de dirección es responsable de ella.",
+      versus: {
+        role: "staff-engineer",
+        text: "El CTO decide el rumbo, el presupuesto y la organización. El Staff Engineer va a fondo en problemas técnicos puntuales y no gestiona la organización.",
       },
     },
   },

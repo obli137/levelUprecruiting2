@@ -37,23 +37,6 @@ export const es: HomeContent = {
     ],
   },
   clients: { label: "Algunos de nuestros clientes" },
-  roles: {
-    eyebrow: "Roles que cubrimos",
-    title: "Ingenieros senior que entregan, no solo que pasan entrevistas.",
-    cta: "Contratar este rol →",
-    items: [
-      { title: "Ingenieros de IA y ML", text: "Apps con LLMs, RAG, evals, MLOps." },
-      {
-        title: "Forward Deployed Engineers",
-        text: "Ingenieros que construyen junto a tus clientes.",
-      },
-      {
-        title: "Ingenieros de datos",
-        text: "Pipelines, warehouses y plataformas de analítica.",
-      },
-      { title: "Producto y full-stack", text: "Product engineers, frontend y backend." },
-    ],
-  },
   how: {
     eyebrow: "Cómo funciona",
     title: "Del kickoff al primer día, en tres pasos.",

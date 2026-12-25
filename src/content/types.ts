@@ -26,7 +26,6 @@ export type HomeContent = {
     stats: { value: string; label: string }[];
   };
   clients: { label: string };
-  roles: { eyebrow: string; title: string; cta: string; items: Item[] };
   how: {
     eyebrow: string;
     title: string;

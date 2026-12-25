@@ -2,13 +2,13 @@ import Image from "next/image";
 import type { HomeContent } from "@/content/types";
 import { aboutPath } from "@/lib/blog";
 import { whatsappUrl } from "@/lib/site";
-import { talentDexPath } from "@/lib/talentdex";
 import { ClientLogos } from "./client-logos";
 import { FaqList } from "./faq-list";
 import { HeroVisor } from "./hero-visor";
 import { HowStory } from "./how-story";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
+import { TalentDexPreview } from "./talentdex";
 import { ButtonLink, CardLink, Container, Eyebrow, SectionTitle } from "./ui";
 
 export function HomePage({ content }: { content: HomeContent }) {
@@ -18,7 +18,7 @@ export function HomePage({ content }: { content: HomeContent }) {
       <main>
         <Hero content={content} />
         <ClientLogos label={content.clients.label} />
-        <Roles content={content} />
+        <TalentDexPreview content={content} />
         <HowItWorks how={content.how} />
         <Pricing pricing={content.pricing} />
         <About about={content.about} pageHref={aboutPath(content.locale)} />
@@ -70,32 +70,6 @@ function Hero({ content }: { content: HomeContent }) {
             />
           </HeroVisor>
         </div>
-      </Container>
-    </section>
-  );
-}
-
-function Roles({ content }: { content: HomeContent }) {
-  const { roles, talentDex, locale } = content;
-  return (
-    <section id="roles" className="py-24">
-      <Container>
-        <Eyebrow>{roles.eyebrow}</Eyebrow>
-        <SectionTitle className="mb-4 max-w-[640px]">{roles.title}</SectionTitle>
-        <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-5">
-          {roles.items.map((role) => (
-            <div key={role.title} className="rounded-card border border-line bg-surface p-7">
-              <h3 className="mb-2 font-display text-[21px] font-bold">{role.title}</h3>
-              <p className="mb-[18px] text-[15px] text-muted">{role.text}</p>
-              <CardLink href={whatsappUrl} className="text-[15px]">
-                {roles.cta}
-              </CardLink>
-            </div>
-          ))}
-        </div>
-        <CardLink href={talentDexPath(locale)} className="mt-8 inline-block">
-          {talentDex.homeCta}
-        </CardLink>
       </Container>
     </section>
   );

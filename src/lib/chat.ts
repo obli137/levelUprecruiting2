@@ -1,4 +1,5 @@
 import { chatAnswers } from "@/content/chat";
+import { roles } from "@/content/talentdex";
 import type { HomeContent, Locale } from "@/content/types";
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -18,10 +19,10 @@ export const maxMessages = 11;
 
 /** Everything the assistant knows comes from the site copy and from `chatAnswers`. */
 export function chatInstructions(content: HomeContent): string {
-  const { hero, roles, how, pricing, about, aboutPage, more, consulting, faq, contactCta } = content;
+  const { hero, talentDex, how, pricing, about, aboutPage, more, consulting, faq, contactCta } = content;
   const facts = {
     summary: hero.lead,
-    roles: roles.items,
+    roles: roles.map(({ id, name }) => ({ name, text: talentDex.roles[id].summary })),
     process: how.steps.map(({ title, text }) => ({ title, text })),
     pricing: [pricing.text, ...pricing.items.map(({ value, text }) => `${value} ${text}`)],
     about: [...about.paragraphs, aboutPage.lead, ...aboutPage.founder.paragraphs, ...aboutPage.founder.points],

@@ -6,10 +6,26 @@ export const talentDexEn: TalentDexContent = {
   lead: "What each role we hire actually does, in plain words. Pick one to open its entry.",
   description:
     "A plain-language guide to the tech roles levelUp hires: what each one does, what they deliver, the tools they use and when you need one.",
-  homeCta: "What does each role do? Open the TalentDex →",
+  home: {
+    eyebrow: "Roles we hire",
+    title: "We know the roles we hire from the inside.",
+    text: "What each one does, when you need it and which role it gets mistaken for. Pick one.",
+    open: "Open the full entry →",
+    all: (count) => `See all ${count} roles in the TalentDex →`,
+  },
   filterLabel: "Filter roles by type",
   allTypes: "All",
-  types: { ai: "AI", data: "Data", product: "Product", cloud: "Cloud" },
+  types: {
+    ai: "AI",
+    data: "Data",
+    software: "Software",
+    cloud: "Cloud",
+    quality: "Quality",
+    design: "Design",
+    product: "Product",
+    business: "Business",
+    leadership: "Leadership",
+  },
   unknown: { title: "Another role?", cta: "Ask us on WhatsApp" },
   back: "All roles",
   previous: "Previous role",
@@ -17,19 +33,26 @@ export const talentDexEn: TalentDexContent = {
   focusTitle: "Where the work goes",
   focusNote: "A guide based on a typical role. It changes with each company.",
   focusAreas: {
+    code: "Code",
     models: "AI models",
     data: "Data",
     interface: "Interface",
     infrastructure: "Infrastructure",
     people: "Users and clients",
+    team: "Team and strategy",
   },
   focusValue: (value) => `${value} out of 5`,
   does: "What they do",
   result: "What they leave you with",
   tools: "Usual tools",
+  aliases: "Also posted as",
   hireWhen: "Hire one when",
   versus: (name) => `How it compares: ${name}`,
   versusCta: (name) => `See ${name} →`,
+  closing: {
+    title: "Looking for one of these roles?",
+    text: "Tell us what you need. You pay when they start.",
+  },
   roles: {
     "ai-engineer": {
       summary:
@@ -190,6 +213,22 @@ export const talentDexEn: TalentDexContent = {
         text: "The Backend Engineer writes the services. The Cloud Engineer builds the environment where they run.",
       },
     },
+    "salesforce-developer": {
+      summary:
+        "Adapts Salesforce to how your company sells and serves customers, with code where the standard settings fall short.",
+      does: [
+        "Builds custom screens, automations and business rules inside Salesforce.",
+        "Connects it to your other systems, such as billing or support.",
+        "Keeps customer data clean and permissions in order.",
+        "Tests and releases changes without interrupting the sales team.",
+      ],
+      result: "A CRM that follows your process and saves the team manual work.",
+      hireWhen: "Your team works around Salesforce with spreadsheets, or the settings no longer cover what you need.",
+      versus: {
+        role: "backend-engineer",
+        text: "The Salesforce Developer builds inside one platform and knows its rules and limits. The Backend Engineer builds services from scratch, on any technology.",
+      },
+    },
     "cloud-engineer": {
       summary:
         "Designs and maintains the cloud infrastructure your software runs on: servers, networks, permissions and backups.",
@@ -204,6 +243,198 @@ export const talentDexEn: TalentDexContent = {
       versus: {
         role: "backend-engineer",
         text: "The Cloud Engineer looks after the ground the software runs on. The Backend Engineer builds the software itself.",
+      },
+    },
+    "devops-sre": {
+      summary:
+        "Makes releasing software fast and safe, and keeps it running when something fails.",
+      does: [
+        "Automates the path from a code change to production.",
+        "Sets up monitoring and alerts that catch problems early.",
+        "Leads the response to outages and the review afterwards.",
+        "Agrees with the team on how much failure is acceptable, and measures it.",
+      ],
+      result: "Frequent releases, shorter outages and clear data on how reliable the system is.",
+      hireWhen: "Every release is an event, or you find out about outages from your customers.",
+      versus: {
+        role: "cloud-engineer",
+        text: "The DevOps / SRE works on how software is released and stays up. The Cloud Engineer works on the infrastructure underneath. In small teams, one person does both.",
+      },
+    },
+    "solutions-architect": {
+      summary:
+        "Designs how the pieces of a system fit together to solve a business need, before the team starts building.",
+      does: [
+        "Turns business requirements into a technical design.",
+        "Compares options and explains cost, risk and time for each.",
+        "Defines how systems connect and share data.",
+        "Supports the teams that build it and adjusts the design.",
+      ],
+      result: "A design that business and engineering both understand, with the trade-offs in writing.",
+      hireWhen: "You are about to connect several systems, migrate a platform or sell complex projects to large clients.",
+      versus: {
+        role: "staff-engineer",
+        text: "The Solutions Architect starts from a business or client need and designs the solution. The Staff Engineer works inside the engineering team and stays with the code over time.",
+      },
+    },
+    "manual-qa": {
+      summary:
+        "Uses the product the way a real person would, looking for what breaks before your users find it.",
+      does: [
+        "Designs test cases from what the product should do.",
+        "Explores the product without a script to find unexpected failures.",
+        "Reports each problem with the steps to reproduce it.",
+        "Confirms that fixes work and that nothing else broke.",
+      ],
+      result: "Fewer problems in production, and clear reports the team can act on.",
+      hireWhen: "Your users find the bugs, or developers test their own work with no time to do it well.",
+      versus: {
+        role: "qa-automation-engineer",
+        text: "Manual QA brings human judgment to new or changing features. The QA Automation Engineer writes code that repeats the checks that are already known.",
+      },
+    },
+    "qa-automation-engineer": {
+      summary:
+        "Writes programs that test your product automatically every time someone changes the code.",
+      does: [
+        "Decides which checks are worth automating.",
+        "Writes tests for screens, APIs and complete user flows.",
+        "Runs them on every change, before it reaches production.",
+        "Keeps the tests fast and reliable, so the team trusts them.",
+      ],
+      result: "A safety net that warns within minutes when a change breaks something.",
+      hireWhen: "Testing everything by hand before each release takes days.",
+      versus: {
+        role: "manual-qa",
+        text: "The QA Automation Engineer programs repeatable checks. Manual QA explores and judges what a program can't, such as whether something is confusing.",
+      },
+    },
+    "product-designer": {
+      summary:
+        "Decides how the product should work and look to solve a user problem, from the first idea to the final design.",
+      does: [
+        "Helps define the problem along with product and engineering.",
+        "Sketches and prototypes several solutions.",
+        "Tests them with users before building.",
+        "Designs the final screens and follows them until they ship.",
+      ],
+      result: "A solution tested with users and ready to build, with the reasons behind it.",
+      hireWhen: "You have a digital product and design decisions are being made by whoever codes the screen.",
+      versus: {
+        role: "ux-ui-designer",
+        text: "The Product Designer also takes part in what to build and measures its effect. The UX/UI Designer focuses on how the screens work and look.",
+      },
+    },
+    "ux-ui-designer": {
+      summary:
+        "Designs the screens of an app or site: how people move through them and how they look.",
+      does: [
+        "Organizes the information and the steps of each flow.",
+        "Draws wireframes and then the final screens.",
+        "Defines colors, type and components in a design system.",
+        "Prepares the files and details developers need.",
+      ],
+      result: "Clear, consistent screens that developers can build without guessing.",
+      hireWhen: "You are launching or redesigning an app or a site and need the screens designed.",
+      versus: {
+        role: "frontend-engineer",
+        text: "The UX/UI Designer designs the screens. The Frontend Engineer turns them into code that works.",
+      },
+    },
+    "ux-researcher": {
+      summary:
+        "Finds out what your users need and where they get stuck, by talking to them and watching them use the product.",
+      does: [
+        "Plans what the team needs to learn and how to learn it.",
+        "Runs interviews, surveys and usability tests.",
+        "Finds patterns in what people say and do.",
+        "Turns findings into recommendations for product and design.",
+      ],
+      result: "Decisions based on evidence from real users.",
+      hireWhen: "The team argues about what users want and nobody has asked them.",
+      versus: {
+        role: "business-analyst",
+        text: "The UX Researcher studies the people who use the product. The Business Analyst studies how the company works and what it needs from a system.",
+      },
+    },
+    "business-analyst": {
+      summary:
+        "Translates between the business and the technical team: what the company needs and what has to be built.",
+      does: [
+        "Maps how a process works today and where it fails.",
+        "Gathers requirements from each area and resolves contradictions.",
+        "Writes them so the technical team can build them.",
+        "Checks that what was delivered solves the original need.",
+      ],
+      result: "Clear requirements, agreed by everyone, before money goes into development.",
+      hireWhen: "Projects come back because what was built is not what the business asked for.",
+      versus: {
+        role: "solutions-architect",
+        text: "The Business Analyst defines what the business needs. The Solutions Architect defines how the technology will solve it.",
+      },
+    },
+    "technical-recruiter": {
+      summary:
+        "Finds, evaluates and brings in tech talent, and understands the role well enough to tell a good profile from a good CV.",
+      does: [
+        "Defines with the hiring manager what the role really needs.",
+        "Searches for people who are not looking for a job and starts the conversation.",
+        "Interviews and filters before the technical team spends its time.",
+        "Guides the person and the company through to the offer.",
+      ],
+      result: "A short list of people who can do the job and want it.",
+      hireWhen: "Your engineers spend hours interviewing people who don't fit, or key searches stay open for months.",
+      versus: {
+        role: "engineering-manager",
+        text: "The Technical Recruiter finds and evaluates candidates for the role. The Engineering Manager makes the hiring decision and leads the person afterwards.",
+      },
+    },
+    "staff-engineer": {
+      summary:
+        "A very senior engineer who solves the problems that cross several teams and sets the technical direction, without managing people.",
+      does: [
+        "Takes on the hardest or riskiest technical problems.",
+        "Proposes technical direction and gets teams to agree on it.",
+        "Reviews key designs before they become expensive to change.",
+        "Helps other engineers grow.",
+      ],
+      result: "Technical decisions that hold up over time and teams that build in the same direction.",
+      hireWhen: "Several teams solve the same problem in different ways, or nobody owns the big technical decisions.",
+      versus: {
+        role: "engineering-manager",
+        text: "Both lead. The Staff Engineer leads through technical work. The Engineering Manager leads people: hiring, growth and priorities.",
+      },
+    },
+    "engineering-manager": {
+      summary:
+        "Leads a team of engineers: who is on it, what they work on and how they grow.",
+      does: [
+        "Hires, gives feedback and supports each person's career.",
+        "Agrees on priorities with product and protects the team's focus.",
+        "Removes whatever is blocking the work.",
+        "Answers for what the team delivers, and when.",
+      ],
+      result: "A stable team that delivers predictably and wants to stay.",
+      hireWhen: "One person leads too many engineers, or your best developer spends the day in meetings.",
+      versus: {
+        role: "cto",
+        text: "The Engineering Manager leads one or a few teams day to day. The CTO sets the technology strategy for the whole company.",
+      },
+    },
+    "cto": {
+      summary:
+        "Sets the technology direction of the company and answers for it to the CEO, the board and clients.",
+      does: [
+        "Decides what to build, what to buy and what to stop maintaining.",
+        "Designs the engineering organization and hires its leaders.",
+        "Manages the technology budget, security and risk.",
+        "Explains technology in business terms, and the business to the team.",
+      ],
+      result: "A technology strategy tied to the business, and an organization able to carry it out.",
+      hireWhen: "Technology is central to your business and nobody at the leadership table is responsible for it.",
+      versus: {
+        role: "staff-engineer",
+        text: "The CTO decides direction, budget and organization. The Staff Engineer goes deep into specific technical problems and does not manage the organization.",
       },
     },
   },
