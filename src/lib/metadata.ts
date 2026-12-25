@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import type { Post } from "@/content/blog/types";
 import type { ProgramId } from "@/content/consulting/types";
+import type { Role } from "@/content/talentdex/types";
 import type { HomeContent, Locale } from "@/content/types";
 import { aboutPath, blogPath, homePath, postPath } from "./blog";
 import { consultingPath, programPath } from "./consulting";
 import { siteUrl } from "./site";
+import { rolePath, talentDexPath } from "./talentdex";
 
 function pageMetadata(
   locale: Locale,
@@ -54,6 +56,24 @@ export function programMetadata({ locale, consulting }: HomeContent, id: Program
     { en: programPath("en", id), es: programPath("es", id) },
     `${name} — levelUp`,
     description,
+  );
+}
+
+export function talentDexMetadata({ locale, talentDex }: HomeContent): Metadata {
+  return pageMetadata(
+    locale,
+    { en: talentDexPath("en"), es: talentDexPath("es") },
+    `${talentDex.title}: ${talentDex.eyebrow.toLowerCase()} — levelUp`,
+    talentDex.description,
+  );
+}
+
+export function roleMetadata({ locale, talentDex }: HomeContent, { id, name }: Role): Metadata {
+  return pageMetadata(
+    locale,
+    { en: rolePath("en", id), es: rolePath("es", id) },
+    `${name} — TalentDex — levelUp`,
+    talentDex.roles[id].summary,
   );
 }
 

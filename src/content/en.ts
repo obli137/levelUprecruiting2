@@ -2,6 +2,7 @@ import type { HomeContent } from "./types";
 import { consultingPath } from "@/lib/consulting";
 import { atsUrl } from "@/lib/site";
 import { consultingEn } from "./consulting/en";
+import { talentDexEn } from "./talentdex/en";
 
 export const en: HomeContent = {
   locale: "en",
@@ -141,6 +142,7 @@ export const en: HomeContent = {
     text: "Tell us the role. You pay when they start.",
   },
   consulting: consultingEn,
+  talentDex: talentDexEn,
   aboutPage: {
     metaTitle: "About us",
     eyebrow: "About us",

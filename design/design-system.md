@@ -55,7 +55,7 @@ Un fondo claro y continuo (`bg`), con bandas `bg-alt` para dar ritmo y una sola 
 
 La pieza distintiva del sistema. Son objetos de la misma familia que el logo: placas violetas con bordes biselados, latón y un borde de luz cian.
 
-- **Dónde van:** hero (visor grande), los tres pasos de Cómo funciona (radar, escudo, credencial) y la tarjeta de cierre (emblema). No más de eso: íconos, datos y tarjetas quedan planos.
+- **Dónde van:** hero (visor grande), los tres pasos de Cómo funciona (radar, escudo, credencial), la tarjeta de cierre (emblema) y los avatares de la TalentDex, que siguen al personaje del chat. No más de eso: íconos, datos y tarjetas quedan planos.
 - **En vivo:** en el hero el visor es un objeto 3D que sigue el cursor, y Cómo funciona es una escena que avanza con el scroll: 50.000 puntos, 3 candidatos, 1 persona dentro del visor. Las ilustraciones quedan como versión sin movimiento.
 - **Fondo:** todas se generan sobre `#F5F3F8` (= `bg`) y se colocan sobre `bg`, así no se ve el recuadro. Sobre `surface` (blanco) se apoyan en una tarjeta `bg`.
 - **Formato:** WebP, menos de ~200 KB; todas salvo la del hero con `loading="lazy"`.

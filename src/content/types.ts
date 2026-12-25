@@ -1,5 +1,6 @@
 import type { Topic } from "./blog/types";
 import type { ConsultingContent } from "./consulting/types";
+import type { TalentDexContent } from "./talentdex/types";
 
 export type Locale = "en" | "es";
 
@@ -69,6 +70,7 @@ export type HomeContent = {
     closing: { title: string; text: string };
   };
   consulting: ConsultingContent;
+  talentDex: TalentDexContent;
   blog: {
     eyebrow: string;
     title: string;

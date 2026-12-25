@@ -40,6 +40,14 @@
       transform: translateX(-50%);
     }
   }
+
+  /* The TalentDex characters, floating gently. */
+  --animate-idle: idle 3.2s ease-in-out infinite;
+  @keyframes idle {
+    50% {
+      transform: translateY(-2.5%);
+    }
+  }
 }
 
 @theme inline {
