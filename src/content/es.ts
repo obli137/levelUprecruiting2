@@ -61,18 +61,21 @@ export const es: HomeContent = {
       {
         title: "Búsqueda",
         text: "Definimos el rol con vos y buscamos en nuestra red de 50.000 ingenieros y en el mercado.",
+        count: "50.000",
         image: "/img/step-search.webp",
         imageAlt: "Emblema de radar",
       },
       {
         title: "Evaluación",
         text: "Entrevistas con reclutadores y evaluación técnica. Recibís una terna con el match skill por skill en 3 a 5 días hábiles.",
+        count: "3",
         image: "/img/step-vetting.webp",
         imageAlt: "Emblema de escudo con tilde",
       },
       {
         title: "Contratación",
         text: "Entrevistás y elegís. Te ayudamos a cerrar la oferta. Pagás cuando empieza.",
+        count: "1",
         image: "/img/step-hire.webp",
         imageAlt: "Emblema de credencial de acceso",
       },

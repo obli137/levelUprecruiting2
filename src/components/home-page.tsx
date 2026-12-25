@@ -5,6 +5,8 @@ import { whatsappUrl } from "@/lib/site";
 import { talentDexPath } from "@/lib/talentdex";
 import { ClientLogos } from "./client-logos";
 import { FaqList } from "./faq-list";
+import { HeroVisor } from "./hero-visor";
+import { HowStory } from "./how-story";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 import { ButtonLink, CardLink, Container, Eyebrow, SectionTitle } from "./ui";
@@ -56,15 +58,17 @@ function Hero({ content }: { content: HomeContent }) {
           </div>
         </div>
         <div className="min-w-0 flex-[1_1_420px]">
-          <Image
-            src="/img/hero-visor.webp"
-            alt={hero.imageAlt}
-            width={1152}
-            height={864}
-            loading="eager"
-            fetchPriority="high"
-            className="aspect-[4/3] h-auto w-full object-cover"
-          />
+          <HeroVisor>
+            <Image
+              src="/img/hero-visor.webp"
+              alt={hero.imageAlt}
+              width={1152}
+              height={864}
+              loading="eager"
+              fetchPriority="high"
+              className="aspect-[4/3] h-auto w-full object-cover"
+            />
+          </HeroVisor>
         </div>
       </Container>
     </section>
@@ -99,27 +103,29 @@ function Roles({ content }: { content: HomeContent }) {
 
 function HowItWorks({ how }: Pick<HomeContent, "how">) {
   return (
-    <section id="how" className="bg-bg-alt py-24">
-      <Container>
-        <Eyebrow>{how.eyebrow}</Eyebrow>
-        <SectionTitle>{how.title}</SectionTitle>
-        <div className="mt-10 flex flex-wrap gap-6">
-          {how.steps.map((step, index) => (
-            <div key={step.title} className="flex-[1_1_300px] rounded-lg bg-bg px-7 pt-2 pb-8">
-              <Image
-                src={step.image}
-                alt={step.imageAlt}
-                width={200}
-                height={200}
-                className="mx-auto size-[200px]"
-              />
-              <p className="mb-1 font-display font-bold text-brass">{`0${index + 1}`}</p>
-              <h3 className="mb-2 font-display text-[22px] font-bold">{step.title}</h3>
-              <p className="text-[15px] text-muted">{step.text}</p>
-            </div>
-          ))}
-        </div>
-      </Container>
+    <section id="how" className="bg-bg-alt">
+      <HowStory how={how}>
+        <Container className="py-24">
+          <Eyebrow>{how.eyebrow}</Eyebrow>
+          <SectionTitle>{how.title}</SectionTitle>
+          <div className="mt-10 flex flex-wrap gap-6">
+            {how.steps.map((step, index) => (
+              <div key={step.title} className="flex-[1_1_300px] rounded-lg bg-bg px-7 pt-2 pb-8">
+                <Image
+                  src={step.image}
+                  alt={step.imageAlt}
+                  width={200}
+                  height={200}
+                  className="mx-auto size-[200px]"
+                />
+                <p className="mb-1 font-display font-bold text-brass">{`0${index + 1}`}</p>
+                <h3 className="mb-2 font-display text-[22px] font-bold">{step.title}</h3>
+                <p className="text-[15px] text-muted">{step.text}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </HowStory>
     </section>
   );
 }
