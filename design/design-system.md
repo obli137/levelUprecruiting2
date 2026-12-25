@@ -55,7 +55,7 @@ Un fondo claro y continuo (`bg`), con bandas `bg-alt` para dar ritmo y una sola 
 
 La pieza distintiva del sistema. Son objetos de la misma familia que el logo: placas violetas con bordes biselados, latón y un borde de luz cian.
 
-- **Dónde van:** hero (visor grande), los tres pasos de Cómo funciona (radar, escudo, credencial) y la tarjeta de cierre (emblema). No más de eso: íconos, datos y tarjetas quedan planos.
+- **Dónde van:** hero (visor grande), los tres pasos de Cómo funciona (radar, escudo, credencial), la tarjeta de cierre (emblema) y los avatares de la TalentDex, que siguen al personaje del chat. No más de eso: íconos, datos y tarjetas quedan planos.
 - **Fondo:** todas se generan sobre `#F5F3F8` (= `bg`) y se colocan sobre `bg`, así no se ve el recuadro. Sobre `surface` (blanco) se apoyan en una tarjeta `bg`.
 - **Formato:** WebP, menos de ~200 KB; todas salvo la del hero con `loading="lazy"`.
 - **Para generar nuevas** (Gemini, con el logo adjunto), el estilo fijo es: *satin purple metal (#5F4C79 to #382E55), brushed brass (#A8875A), thin glowing cyan edge (#85D8E7), clean surfaces, minimal wear, soft studio lighting from top-left, subtle contact shadow, solid background #F5F3F8, single object, 3/4 front view, no text.*

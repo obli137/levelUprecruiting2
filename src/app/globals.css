@@ -41,11 +41,11 @@
     }
   }
 
-  /* The TalentDex characters, moving one pixel of their 32-pixel grid. */
-  --animate-idle: idle 1.4s steps(1, end) infinite;
+  /* The TalentDex characters, floating gently. */
+  --animate-idle: idle 3.2s ease-in-out infinite;
   @keyframes idle {
     50% {
-      transform: translateY(-3.125%);
+      transform: translateY(-2.5%);
     }
   }
 }

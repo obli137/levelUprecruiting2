@@ -48,7 +48,7 @@ export function TalentDexPage({ content }: { content: HomeContent }) {
                   <RoleSlot key={role.id} role={role} index={index} dex={dex} locale={locale} />
                 ))}
                 <li className="relative flex flex-col items-center rounded-card-sm border border-dashed border-lavender p-4 text-center max-sm:p-3">
-                  <Character id="unknown" className="w-32 max-sm:w-24" />
+                  <Character id="unknown" className="w-40 max-sm:w-28" />
                   <h2 className="mt-3 font-display text-[18px] leading-[1.25] font-bold max-sm:text-[16px]">
                     {dex.unknown.title}
                   </h2>
@@ -114,7 +114,7 @@ function RoleSlot({ role, index, dex, locale }: {
       </span>
       <Character
         id={role.id}
-        className="w-32 group-hover/slot:motion-safe:animate-idle max-sm:w-24"
+        className="w-40 group-hover/slot:motion-safe:animate-idle max-sm:w-28"
       />
       <h2 className="mt-3 mb-3 font-display text-[18px] leading-[1.25] font-bold max-sm:text-[16px]">
         {/* The link covers the whole card. */}
@@ -148,8 +148,8 @@ export function RolePage({ content, role }: { content: HomeContent; role: Role }
             <div className="grid grid-cols-[minmax(0,380px)_minmax(0,1fr)] gap-5 max-[960px]:grid-cols-1">
               {/* On small screens these sit in the grid themselves, so the focus chart can go last. */}
               <div className="flex flex-col gap-4 max-[960px]:contents">
-                <Screen className="flex justify-center px-6 py-7">
-                  <Character id={role.id} eager className="w-64 motion-safe:animate-idle max-sm:w-52" />
+                <Screen className="flex justify-center px-4 py-5">
+                  <Character id={role.id} eager className="w-72 motion-safe:animate-idle max-sm:w-56" />
                 </Screen>
                 <div>
                   <h1 className="mb-3 font-display text-[clamp(26px,3vw,32px)] leading-[1.1] font-bold tracking-[-0.5px]">
@@ -202,7 +202,7 @@ export function RolePage({ content, role }: { content: HomeContent; role: Role }
                   ))}
                 </ul>
                 <div className="flex items-center gap-5 rounded-card-sm border border-line bg-surface p-5 max-sm:items-start max-sm:gap-3 max-sm:p-4">
-                  <Character id={versus.id} className="w-20 flex-none max-sm:w-14" />
+                  <Character id={versus.id} className="w-24 flex-none max-sm:w-16" />
                   <div>
                     <EntryTitle>{dex.versus(versus.name)}</EntryTitle>
                     <p className="mb-2 text-[15px] text-text">{entry.versus.text}</p>
@@ -261,10 +261,10 @@ function Character({ id, eager, className }: {
 }) {
   return (
     <Image
-      src={`/img/talentdex/${id}.svg`}
+      src={`/img/talentdex/${id}.webp`}
       alt=""
-      width={320}
-      height={320}
+      width={640}
+      height={640}
       loading={eager ? "eager" : "lazy"}
       className={`aspect-square h-auto ${className}`}
     />
