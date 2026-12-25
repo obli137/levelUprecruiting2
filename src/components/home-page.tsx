@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { HomeContent } from "@/content/types";
 import { aboutPath } from "@/lib/blog";
 import { whatsappUrl } from "@/lib/site";
+import { talentDexPath } from "@/lib/talentdex";
 import { ClientLogos } from "./client-logos";
 import { FaqList } from "./faq-list";
 import { SiteFooter } from "./site-footer";
@@ -15,7 +16,7 @@ export function HomePage({ content }: { content: HomeContent }) {
       <main>
         <Hero content={content} />
         <ClientLogos label={content.clients.label} />
-        <Roles roles={content.roles} />
+        <Roles content={content} />
         <HowItWorks how={content.how} />
         <Pricing pricing={content.pricing} />
         <About about={content.about} pageHref={aboutPath(content.locale)} />
@@ -70,7 +71,8 @@ function Hero({ content }: { content: HomeContent }) {
   );
 }
 
-function Roles({ roles }: Pick<HomeContent, "roles">) {
+function Roles({ content }: { content: HomeContent }) {
+  const { roles, talentDex, locale } = content;
   return (
     <section id="roles" className="py-24">
       <Container>
@@ -87,6 +89,9 @@ function Roles({ roles }: Pick<HomeContent, "roles">) {
             </div>
           ))}
         </div>
+        <CardLink href={talentDexPath(locale)} className="mt-8 inline-block">
+          {talentDex.homeCta}
+        </CardLink>
       </Container>
     </section>
   );

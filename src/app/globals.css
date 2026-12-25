@@ -40,6 +40,14 @@
       transform: translateX(-50%);
     }
   }
+
+  /* The TalentDex characters, moving one pixel of their 32-pixel grid. */
+  --animate-idle: idle 1.4s steps(1, end) infinite;
+  @keyframes idle {
+    50% {
+      transform: translateY(-3.125%);
+    }
+  }
 }
 
 @theme inline {
